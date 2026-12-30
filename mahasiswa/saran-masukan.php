@@ -138,12 +138,13 @@ function tanggalMasukan(string $nilai): string
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sehaTI | Saran &amp; Masukan</title>
+  <title><?= sehati_h('sehaTI | Saran & Masukan') ?></title>
   <link rel="icon" type="image/png" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
   <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
@@ -161,65 +162,64 @@ function tanggalMasukan(string $nilai): string
       <div class="isi-halaman">
         <div class="sm-wrap">
           <header class="sm-head">
-            <h1>Saran &amp; Masukan</h1>
-            <p>Bantu kami mengembangkan sehaTI menjadi lebih baik.</p>
+            <h1><?= sehati_h('Saran & Masukan') ?></h1>
+            <p><?= sehati_h('Bantu kami mengembangkan sehaTI menjadi lebih baik.') ?></p>
           </header>
           <?php if ($pesan !== ''): ?>
             <p id="status-masukan" class="sm-notice <?= $jenisPesan === 'danger' ? 'sm-error' : '' ?>"
-              role="<?= $jenisPesan === 'danger' ? 'alert' : 'status' ?>"><?= amanMasukan($pesan) ?></p>
+              role="<?= $jenisPesan === 'danger' ? 'alert' : 'status' ?>"><?= amanMasukan(sehati_t($pesan)) ?></p>
           <?php endif; ?>
           <section class="sm-card" aria-labelledby="sm-form-title">
-            <h2 id="sm-form-title">Kirim masukan</h2>
-            <p>Masukanmu hanya dapat dilihat oleh kamu dan admin.</p>
+            <h2 id="sm-form-title"><?= sehati_h('Kirim masukan') ?></h2>
+            <p><?= sehati_h('Masukanmu hanya dapat dilihat oleh kamu dan admin.') ?></p>
             <form class="sm-form" id="form-masukan" method="post" action="saran-masukan.php#status-masukan">
               <input type="hidden" name="csrf_token" value="<?= amanMasukan($_SESSION['csrf_masukan']) ?>">
               <div class="sm-field">
-                <label for="kategori-masukan">Kategori</label>
+                <label for="kategori-masukan"><?= sehati_h('Kategori') ?></label>
                 <select id="kategori-masukan" name="kategori" required>
-                  <option value="" <?= $kategori === '' ? 'selected' : '' ?> disabled>Pilih kategori</option>
+                  <option value="" <?= $kategori === '' ? 'selected' : '' ?> disabled><?= sehati_h('Pilih kategori') ?></option>
                   <?php foreach ($kategoriValid as $pilihan): ?>
                     <option value="<?= amanMasukan($pilihan) ?>" <?= $kategori === $pilihan ? 'selected' : '' ?>>
-                      <?= amanMasukan($pilihan) ?></option>
+                      <?= amanMasukan(sehati_t($pilihan)) ?></option>
                   <?php endforeach; ?>
                 </select>
               </div>
               <div class="sm-field">
-                <label for="judul-masukan">Judul</label>
+                <label for="judul-masukan"><?= sehati_h('Judul') ?></label>
                 <input id="judul-masukan" name="judul" type="text" maxlength="80" value="<?= amanMasukan($judul) ?>"
-                  placeholder="Tulis judul masukan" required>
+                  placeholder="<?= sehati_h('Tulis judul masukan') ?>" required>
               </div>
               <div class="sm-field">
-                <label for="isi-masukan">Isi masukan</label>
+                <label for="isi-masukan"><?= sehati_h('Isi masukan') ?></label>
                 <textarea id="isi-masukan" name="isi" rows="5" maxlength="1000"
-                  aria-describedby="petunjuk-masukan sm-count" placeholder="Ceritakan saran atau masalahmu..."
+                  aria-describedby="petunjuk-masukan sm-count" placeholder="<?= sehati_h('Ceritakan saran atau masalahmu...') ?>"
                   required><?= amanMasukan($isi) ?></textarea>
                 <div class="sm-hint">
-                  <span id="petunjuk-masukan">Jika melaporkan masalah, sebutkan halaman dan kendala yang kamu
-                    alami.</span>
+                  <span id="petunjuk-masukan"><?= sehati_h('Jika melaporkan masalah, sebutkan halaman dan kendala yang kamu alami.') ?></span>
                   <span id="sm-count" class="sm-count"><?= preg_match_all('/./us', $isi) ?: 0 ?> / 1000</span>
                 </div>
               </div>
               <div class="sm-actions">
-                <button class="sm-send" type="submit">Kirim masukan</button>
+                <button class="sm-send" type="submit"><?= sehati_h('Kirim masukan') ?></button>
               </div>
             </form>
           </section>
           <section class="sm-history" id="hasil-masukan" aria-labelledby="sm-history-title">
             <div class="sm-history-head">
-              <h2 id="sm-history-title">Riwayat masukan</h2><?php if (!$galatRiwayat): ?><small><?= $jumlahMasukan ?>
-                  masukan</small><?php endif; ?>
+              <h2 id="sm-history-title"><?= sehati_h('Riwayat masukan') ?></h2><?php if (!$galatRiwayat): ?><small><?= $jumlahMasukan ?>
+                  <?= sehati_h('masukan') ?></small><?php endif; ?>
             </div>
             <?php if ($galatRiwayat): ?>
-              <p class="sm-notice sm-error" role="alert">Riwayat belum dapat dimuat. Silakan muat ulang halaman.</p>
+              <p class="sm-notice sm-error" role="alert"><?= sehati_h('Riwayat belum dapat dimuat. Silakan muat ulang halaman.') ?></p>
             <?php elseif (!$riwayat): ?>
-              <div class="sm-empty"><strong>Belum ada masukan</strong>Masukan yang kamu kirim akan tampil di sini.</div>
+              <div class="sm-empty"><strong><?= sehati_h('Belum ada masukan') ?></strong><?= sehati_h('Masukan yang kamu kirim akan tampil di sini.') ?></div>
             <?php else: ?>
               <div class="sm-list">
                 <?php foreach ($riwayat as $item):
                   $dibaca = $item['status'] === 'sudah_dibaca'; ?>
                   <article class="sm-item">
-                    <div class="sm-item-head"><span class="sm-category"><?= amanMasukan($item['kategori']) ?></span><span
-                        class="sm-state <?= $dibaca ? 'sm-read' : '' ?>"><?= $dibaca ? 'Sudah dibaca admin' : 'Belum dibaca' ?></span>
+                    <div class="sm-item-head"><span class="sm-category"><?= amanMasukan(sehati_t($item['kategori'])) ?></span><span
+                        class="sm-state <?= $dibaca ? 'sm-read' : '' ?>"><?= $dibaca ? sehati_t('Sudah dibaca admin') : sehati_t('Belum dibaca') ?></span>
                     </div>
                     <h3><?= amanMasukan($item['judul']) ?></h3>
                     <time
@@ -229,12 +229,12 @@ function tanggalMasukan(string $nilai): string
                 <?php endforeach; ?>
               </div>
               <?php if ($jumlahHalaman > 1): ?>
-                <nav class="sm-pages" aria-label="Halaman riwayat masukan">
+                <nav class="sm-pages" aria-label="<?= sehati_h('Halaman riwayat masukan') ?>">
                   <?php if ($halaman > 1): ?><a
-                      href="?halaman=<?= $halaman - 1 ?>#hasil-masukan">Sebelumnya</a><?php else: ?><span></span><?php endif; ?>
-                  <span>Halaman <?= $halaman ?> dari <?= $jumlahHalaman ?></span>
+                      href="?halaman=<?= $halaman - 1 ?>#hasil-masukan"><?= sehati_h('Sebelumnya') ?></a><?php else: ?><span></span><?php endif; ?>
+                  <span><?= sehati_h('Halaman') ?> <?= $halaman ?> <?= sehati_h('dari') ?> <?= $jumlahHalaman ?></span>
                   <?php if ($halaman < $jumlahHalaman): ?><a
-                      href="?halaman=<?= $halaman + 1 ?>#hasil-masukan">Berikutnya</a><?php else: ?><span></span><?php endif; ?>
+                      href="?halaman=<?= $halaman + 1 ?>#hasil-masukan"><?= sehati_h('Berikutnya') ?></a><?php else: ?><span></span><?php endif; ?>
                 </nav>
               <?php endif; ?>
             <?php endif; ?>

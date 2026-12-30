@@ -66,17 +66,17 @@ function adminFilter(string $page, string $kata, string $filter): void
 {
     $opsi = adminFilters($page); ?>
     <form class="admin-filter" method="get" action="<?= e(adminRute($page)) ?>" role="search">
-        <div><label for="filter-kata">Pencarian</label><input class="form-control" id="filter-kata" type="search"
+        <div><label for="filter-kata"><?= sehati_h('Pencarian') ?></label><input class="form-control" id="filter-kata" type="search"
                 autocomplete="off" name="q" maxlength="80" value="<?= e($kata) ?>"
                 placeholder="<?= in_array($page, ['mahasiswa', 'pendaftaran', 'bantuan'], true) ? 'Nama atau NIM' : 'Cari data' ?>">
         </div>
         <?php if ($opsi): ?>
             <div><label for="filter-status">Filter</label><select class="form-select" name="status" id="filter-status">
-                    <option value="">Semua</option><?php foreach ($opsi as $k => $v): ?>
-                        <option value="<?= e($k) ?>" <?= $filter === $k ? 'selected' : '' ?>><?= e($v) ?></option><?php endforeach; ?>
+                    <option value=""><?= sehati_h('Semua') ?></option><?php foreach ($opsi as $k => $v): ?>
+                        <option value="<?= e($k) ?>" <?= $filter === $k ? 'selected' : '' ?>><?= e(sehati_t($v)) ?></option><?php endforeach; ?>
                 </select></div><?php endif; ?>
-        <button class="btn btn-primary" type="submit">Cari</button><?php if ($kata !== '' || $filter !== ''): ?><a
-                class="btn btn-outline-secondary" href="<?= e(adminRute($page)) ?>">Hapus filter</a><?php endif; ?>
+        <button class="btn btn-primary" type="submit"><?= sehati_h('Cari') ?></button><?php if ($kata !== '' || $filter !== ''): ?><a
+                class="btn btn-outline-secondary" href="<?= e(adminRute($page)) ?>"><?= sehati_h('Hapus filter') ?></a><?php endif; ?>
     </form>
 <?php }
 // Membentuk tautan halaman sebelumnya dan berikutnya dengan mempertahankan kata kunci serta status.
@@ -85,11 +85,11 @@ function adminPagination(string $page, int $n, int $max, int $total, string $q, 
     if ($total === 0)
         return;
     $url = static fn($i) => adminRute($page) . '?' . http_build_query(array_filter(['q' => $q, 'status' => $status, 'halaman' => $i], static fn($v) => $v !== '')); ?>
-    <div class="admin-pages"><small class="teks-halus"><?= $total ?> data · Halaman <?= $n ?> dari
+    <div class="admin-pages"><small class="teks-halus"><?= $total ?> <?= sehati_h('data · Halaman') ?> <?= $n ?> <?= sehati_h('dari') ?>
             <?= $max ?></small><?php if ($max > 1): ?>
-            <nav aria-label="Halaman hasil"><?php if ($n > 1): ?><a class="btn btn-sm btn-outline-primary"
-                        href="<?= e($url($n - 1)) ?>">Sebelumnya</a><?php endif; ?><?php if ($n < $max): ?><a
-                        class="btn btn-sm btn-outline-primary" href="<?= e($url($n + 1)) ?>">Berikutnya</a><?php endif; ?></nav>
+            <nav aria-label="<?= sehati_h('Halaman hasil') ?>"><?php if ($n > 1): ?><a class="btn btn-sm btn-outline-primary"
+                        href="<?= e($url($n - 1)) ?>"><?= sehati_h('Sebelumnya') ?></a><?php endif; ?><?php if ($n < $max): ?><a
+                        class="btn btn-sm btn-outline-primary" href="<?= e($url($n + 1)) ?>"><?= sehati_h('Berikutnya') ?></a><?php endif; ?></nav>
         <?php endif; ?>
     </div>
 <?php }

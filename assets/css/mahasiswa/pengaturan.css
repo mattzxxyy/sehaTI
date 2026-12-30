@@ -486,3 +486,7 @@
     transition: none
   }
 }
+
+/* Language controls use the same spacing and contrast as the profile form. */
+.pt-field select { width: 100%; min-height: 44px; border: 1px solid #d6ddea; border-radius: 10px; background: #fff; color: #172033; padding: 10px 12px; font: inherit; }
+.pt-field select:focus-visible { outline: 2px solid #2463eb; outline-offset: 2px; }

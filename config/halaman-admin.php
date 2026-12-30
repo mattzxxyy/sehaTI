@@ -28,6 +28,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         exit('Permintaan tidak dapat diproses.');
     }
 
+    // Bahasa antarmuka disimpan di kuki proyek, tanpa mengubah data aplikasi.
+    if ($halamanAdmin === 'pengaturan' && $aksi === 'bahasa') {
+        $bahasa = is_string($_POST['bahasa'] ?? null) ? $_POST['bahasa'] : '';
+        if (!sehati_simpan_bahasa($bahasa)) {
+            $_SESSION['pesan_admin'] = 'Pilihan bahasa tidak valid.';
+        }
+        header('Location: pengaturan.php', true, 303);
+        exit;
+    }
+
     // Logout diproses sebelum menghubungi database.
     if ($aksi === 'keluar') {
         sehati_keluar('admin_login.php');

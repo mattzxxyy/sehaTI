@@ -2,7 +2,7 @@
 (() => {
   document.querySelectorAll('[data-tampil-sandi]').forEach(tombol=>{
     const input=document.getElementById(tombol.dataset.tampilSandi); if(!input)return;
-    tombol.addEventListener('click',()=>{ const tampil=input.type==='password'; input.type=tampil?'text':'password'; tombol.textContent=tampil?'Sembunyikan':'Tampilkan'; tombol.setAttribute('aria-pressed',String(tampil)); });
+    tombol.addEventListener('click',()=>{ const tampil=input.type==='password'; input.type=tampil?'text':'password'; tombol.textContent=tampil?window.sehatiT('Sembunyikan'):window.sehatiT('Tampilkan'); tombol.setAttribute('aria-pressed',String(tampil)); });
   });
   document.querySelectorAll('[data-batal-ubah]').forEach(tombol=>tombol.addEventListener('click',()=>{ const detail=tombol.closest('details'); if(detail){tombol.closest('form')?.reset();detail.open=false;detail.querySelector('summary')?.focus();} }));
 })();

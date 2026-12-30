@@ -65,7 +65,7 @@ if (formulir && riwayat && panel.dataset.sinkron === "1") {
         buatElemen("p", pesan.isi),
         buatElemen(
           "small",
-          jam.slice(0, 5) + (milikSaya && pesan.dibaca_pada ? " · Dibaca" : ""),
+          jam.slice(0, 5) + (milikSaya && pesan.dibaca_pada ? window.sehatiT(" · Dibaca") : ""),
         ),
       );
       const baris = buatElemen(
@@ -86,7 +86,7 @@ if (formulir && riwayat && panel.dataset.sinkron === "1") {
       fragmen.append(
         buatElemen(
           "p",
-          "Belum ada pesan. Mulai percakapan dengan temanmu.",
+          window.sehatiT("Belum ada pesan. Mulai percakapan dengan temanmu."),
           "pesan-kosong",
         ),
       );
@@ -98,7 +98,7 @@ if (formulir && riwayat && panel.dataset.sinkron === "1") {
     );
     if (terakhir && pratinjau) {
       pratinjau.textContent =
-        (String(terakhir.pengirim_id) === panel.dataset.saya ? "Kamu: " : "") +
+        (String(terakhir.pengirim_id) === panel.dataset.saya ? window.sehatiT("Kamu: ") : "") +
         terakhir.isi;
     }
   }
@@ -123,7 +123,7 @@ if (formulir && riwayat && panel.dataset.sinkron === "1") {
       const hasil = await fetch("pesan.php", { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (hasil.status === 401 || hasil.status === 403) {
         sesiBerakhir = true;
-        kehadiran.textContent = hasil.status === 401 ? "Sesi berakhir. Silakan masuk kembali." : "Percakapan tidak lagi tersedia. Muat ulang halaman.";
+        kehadiran.textContent = hasil.status === 401 ? window.sehatiT("Sesi berakhir. Silakan masuk kembali.") : window.sehatiT("Percakapan tidak lagi tersedia. Muat ulang halaman.");
         for (const tombol of formulir.querySelectorAll('button[type="submit"]')) tombol.disabled = true;
         return;
       }
@@ -137,12 +137,12 @@ if (formulir && riwayat && panel.dataset.sinkron === "1") {
       const jawaban = await hasil.json();
       if (!Array.isArray(jawaban.pesan)) return;
       kehadiran.textContent = jawaban.mengetik
-        ? "Sedang mengetik…"
+        ? window.sehatiT("Sedang mengetik…")
         : jawaban.jeda !== null && jawaban.jeda <= 30
-          ? "Aktif di pesan"
+          ? window.sehatiT("Aktif di pesan")
           : jawaban.jeda !== null && jawaban.jeda <= 300
-            ? "Baru saja aktif"
-            : "Tidak aktif";
+            ? window.sehatiT("Baru saja aktif")
+            : window.sehatiT("Tidak aktif");
       tampilkan(jawaban.pesan);
     } catch {
       kehadiran.textContent = "";

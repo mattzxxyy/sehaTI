@@ -7,7 +7,7 @@ for (const tombol of document.querySelectorAll('[data-toggle-password]')) {
     const tampil = input.type === 'password';
     input.type = tampil ? 'text' : 'password';
     tombol.setAttribute('aria-pressed', String(tampil));
-    tombol.setAttribute('aria-label', (tampil ? 'Sembunyikan ' : 'Tampilkan ') + tombol.dataset.label);
+    tombol.setAttribute('aria-label', (tampil ? window.sehatiT('Sembunyikan ') : window.sehatiT('Tampilkan ')) + tombol.dataset.label);
     tombol.querySelector('.garis-mata').classList.toggle('d-none', !tampil);
   });
 }
@@ -26,31 +26,31 @@ if (formulir) {
     const tipe = formulir.dataset.authForm;
     if (id === 'nama') return v ? '' : 'Nama lengkap wajib diisi.';
     if (id === 'nim') {
-      if (!v) return 'NIM wajib diisi.';
-      if (!/^\d{9}$/.test(v)) return 'Masukkan NIM yang terdiri dari 9 angka.';
-      if (tipe !== 'login' && (+v < 990000001 || +v > 990000149)) return 'Gunakan NIM demo 990000001 sampai 990000149.';
+      if (!v) return window.sehatiT('NIM wajib diisi.');
+      if (!/^\d{9}$/.test(v)) return window.sehatiT('Masukkan NIM yang terdiri dari 9 angka.');
+      if (tipe !== 'login' && (+v < 990000001 || +v > 990000149)) return window.sehatiT('Gunakan NIM demo 990000001 sampai 990000149.');
       return '';
     }
     if (id === 'kom') return v ? '' : 'Pilih KOM terlebih dahulu.';
     if (id === 'nomor_wa') {
       const wa = v.replace(/[\s-]/g, '');
-      return /^(?:08\d{8,11}|(?:\+?62)8\d{8,11})$/.test(wa) ? '' : 'Masukkan nomor WhatsApp aktif yang diawali 08 atau +62.';
+      return /^(?:08\d{8,11}|(?:\+?62)8\d{8,11})$/.test(wa) ? '' : window.sehatiT('Masukkan nomor WhatsApp aktif yang diawali 08 atau +62.');
     }
     if (id === 'password') {
-      if (!v) return 'Kata sandi wajib diisi.';
-      if (tipe === 'daftar' && Array.from(input.value).length < 12) return 'Gunakan minimal 12 karakter.';
-                if (tipe === 'daftar' && new TextEncoder().encode(input.value).length > 72) return 'Kata sandi terlalu panjang. Coba gunakan kata sandi yang lebih pendek.';
+      if (!v) return window.sehatiT('Kata sandi wajib diisi.');
+      if (tipe === 'daftar' && Array.from(input.value).length < 12) return window.sehatiT('Gunakan minimal 12 karakter.');
+                if (tipe === 'daftar' && new TextEncoder().encode(input.value).length > 72) return window.sehatiT('Kata sandi terlalu panjang. Coba gunakan kata sandi yang lebih pendek.');
                 return '';
     }
-    if (id === 'password_lama') return v ? '' : 'Kata sandi lama wajib diisi.';
+    if (id === 'password_lama') return v ? '' : window.sehatiT('Kata sandi lama wajib diisi.');
     if (id === 'password_baru') {
-      if (Array.from(input.value).length < 12) return 'Kata sandi baru minimal 12 karakter.';
-      if (input.value === document.getElementById('password_lama').value) return 'Kata sandi baru harus berbeda dari kata sandi lama.';
+      if (Array.from(input.value).length < 12) return window.sehatiT('Kata sandi baru minimal 12 karakter.');
+      if (input.value === document.getElementById('password_lama').value) return window.sehatiT('Kata sandi baru harus berbeda dari kata sandi lama.');
       return '';
     }
     if (id === 'konfirmasi_password') {
       const baru = document.getElementById('password_baru') || document.getElementById('password');
-      if (!input.value) return 'Konfirmasi kata sandi wajib diisi.';
+      if (!input.value) return window.sehatiT('Konfirmasi kata sandi wajib diisi.');
       return input.value === baru.value ? '' : 'Kedua kata sandi belum sama.';
     }
     return '';

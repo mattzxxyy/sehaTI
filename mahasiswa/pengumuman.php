@@ -89,12 +89,13 @@ try {
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sehaTI | Pengumuman</title>
+  <title><?= sehati_h('sehaTI | Pengumuman') ?></title>
   <link rel="icon" type="image/png" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
   <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
@@ -112,27 +113,26 @@ try {
       <div class="isi-halaman">
         <div class="pg-wrap">
           <header class="pg-head">
-            <h1>Pengumuman</h1>
-            <p>Informasi akademik dan kegiatan mahasiswa TI.</p>
+            <h1><?= sehati_h('Pengumuman') ?></h1>
+            <p><?= sehati_h('Informasi akademik dan kegiatan mahasiswa TI.') ?></p>
           </header>
           <?php if ($galat): ?>
-            <p class="pg-notice pg-error" role="alert">Pengumuman belum dapat dimuat. Silakan muat ulang halaman.</p>
+            <p class="pg-notice pg-error" role="alert"><?= sehati_h('Pengumuman belum dapat dimuat. Silakan muat ulang halaman.') ?></p>
           <?php else: ?>
             <?php if ($tujuanHilang): ?>
-              <p class="pg-notice" role="status">Pengumuman yang kamu cari sudah tidak tersedia. Kamu tetap dapat membaca
-                pengumuman lainnya.</p><?php endif; ?>
+              <p class="pg-notice" role="status"><?= sehati_h('Pengumuman yang kamu cari sudah tidak tersedia. Kamu tetap dapat membaca pengumuman lainnya.') ?></p><?php endif; ?>
             <?php if (!$pengumuman): ?>
-              <section class="pg-empty" aria-label="Belum ada pengumuman">
+              <section class="pg-empty" aria-label="<?= sehati_h('Belum ada pengumuman') ?>">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 9v6h4l4 4v-4l10 3V6L7 9H3Z" />
                   <path d="m6 15 2 5h3" />
                 </svg>
-                <strong>Belum ada pengumuman</strong>
-                <span>Informasi terbaru dari admin sehaTI akan tampil di sini.</span>
+                <strong><?= sehati_h('Belum ada pengumuman') ?></strong>
+                <span><?= sehati_h('Informasi terbaru dari admin sehaTI akan tampil di sini.') ?></span>
               </section>
             <?php else: ?>
-              <section class="pg-list" aria-label="Daftar pengumuman">
+              <section class="pg-list" aria-label="<?= sehati_h('Daftar pengumuman') ?>">
                 <?php foreach ($pengumuman as $item):
                   $id = (int) $item['id'];
                   $kelasKategori = match ($item['kategori']) { 'Akademik' => 'pg-akademik', 'Kegiatan' => 'pg-kegiatan', default => 'pg-informasi'};
@@ -141,7 +141,7 @@ try {
                   <article id="pengumuman-<?= $id ?>" class="pg-card<?= $dipilih ? ' pg-tujuan' : '' ?>"
                     aria-labelledby="judul-pengumuman-<?= $id ?>" <?= $dipilih ? ' tabindex="-1"' : '' ?>>
                     <div class="pg-meta">
-                      <span class="pg-label <?= $kelasKategori ?>"><?= amanPengumuman($item['kategori']) ?></span>
+                      <span class="pg-label <?= $kelasKategori ?>"><?= amanPengumuman(sehati_t($item['kategori'])) ?></span>
                       <time
                         datetime="<?= amanPengumuman(str_replace(' ', 'T', (string) $item['dibuat_pada'])) ?>"><?= amanPengumuman(tanggalPengumuman((string) $item['dibuat_pada'])) ?></time>
                     </div>
@@ -151,17 +151,15 @@ try {
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12Z" />
                         <path d="m9 12 2 2 4-4" />
-                      </svg>Admin sehaTI</footer>
+                      </svg><?= sehati_h('Admin sehaTI') ?></footer>
                   </article>
                 <?php endforeach; ?>
               </section>
               <?php if ($jumlahHalaman > 1): ?>
-                <nav class="pg-pages" aria-label="Halaman pengumuman">
-                  <?php if ($halaman > 1): ?><a href="?halaman=<?= $halaman - 1 ?>" rel="prev">&#8249;
-                      Sebelumnya</a><?php else: ?><span></span><?php endif; ?>
-                  <span class="pg-page-number">Halaman <?= $halaman ?> dari <?= $jumlahHalaman ?></span>
-                  <?php if ($halaman < $jumlahHalaman): ?><a href="?halaman=<?= $halaman + 1 ?>" rel="next">Berikutnya
-                      &#8250;</a><?php else: ?><span></span><?php endif; ?>
+                <nav class="pg-pages" aria-label="<?= sehati_h('Halaman pengumuman') ?>">
+                  <?php if ($halaman > 1): ?><a href="?halaman=<?= $halaman - 1 ?>" rel="prev"><?= sehati_h('‹ Sebelumnya') ?></a><?php else: ?><span></span><?php endif; ?>
+                  <span class="pg-page-number"><?= sehati_h('Halaman') ?> <?= $halaman ?> <?= sehati_h('dari') ?> <?= $jumlahHalaman ?></span>
+                  <?php if ($halaman < $jumlahHalaman): ?><a href="?halaman=<?= $halaman + 1 ?>" rel="next"><?= sehati_h('Berikutnya ›') ?></a><?php else: ?><span></span><?php endif; ?>
                 </nav>
               <?php endif; ?>
             <?php endif; ?>

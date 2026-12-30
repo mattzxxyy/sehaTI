@@ -41,7 +41,7 @@
       badge.textContent = count > 99 ? "99+" : String(count);
       badge.setAttribute(
         "aria-label",
-        `${count} ${kind === "pesan" ? "pesan" : "notifikasi"} belum dibaca`,
+        `${count} ${window.sehatiT(kind === "pesan" ? "pesan belum dibaca" : "notifikasi belum dibaca")}`,
       );
     }
   }

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/bahasa.php';
 // Pengelolaan sesi berdasarkan peran, pengaturan kuki, validasi identitas login, batas tidak aktif, dan pengakhiran sesi.
 // Nilai 1.800 detik menjadi batas tidak aktif untuk sesi yang sudah memiliki identitas login.
 const SEHATI_BATAS_TIDAK_AKTIF = 1800;
@@ -19,7 +20,7 @@ function sehati_mulai_session(string $peran): void
         ini_set('log_errors', '1');
         set_exception_handler(static function (Throwable $e): void {
             error_log('sehaTI: ' . get_class($e) . ': ' . $e->getMessage());
-            $pesan = 'Terjadi gangguan. Silakan coba lagi nanti atau hubungi admin sehaTI.';
+            $pesan = sehati_t('Terjadi gangguan. Silakan coba lagi nanti atau hubungi admin sehaTI.');
             if (!headers_sent()) {
                 http_response_code(503);
                 if (sehatiPermintaanLatar() || ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest' || str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
@@ -151,7 +152,7 @@ function sehati_perlu_login(string $peran, string $tujuan): void
         if (sehatiPermintaanLatar()) {
             http_response_code(401);
             header('Content-Type: application/json; charset=utf-8');
-            echo json_encode(['ok' => false, 'kode' => 'LOGIN_ULANG', 'message' => 'Silakan masuk kembali.']);
+            echo json_encode(['ok' => false, 'kode' => 'LOGIN_ULANG', 'message' => sehati_t('Silakan masuk kembali.')]);
             exit;
         }
         header('Location: ' . $tujuan, true, 303);

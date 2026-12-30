@@ -15,7 +15,7 @@ document.querySelectorAll('.pt-eye[data-sandi]').forEach(button => {
     const tampil = field.type === 'password';
     field.type = tampil ? 'text' : 'password';
     button.setAttribute('aria-pressed', String(tampil));
-    button.setAttribute('aria-label', `${tampil ? 'Sembunyikan' : 'Tampilkan'} ${label}`);
+    button.setAttribute('aria-label', `${tampil ? window.sehatiT('Sembunyikan') : window.sehatiT('Tampilkan')} ${label}`);
     button.querySelector('.pt-eye-slash').toggleAttribute('hidden', !tampil);
   });
 });

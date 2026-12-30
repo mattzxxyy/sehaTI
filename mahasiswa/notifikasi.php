@@ -169,17 +169,18 @@ function waktuNotifikasi(string $nilai): string
   if ($waktu === false) {
     return $nilai;
   }
-  return date('j', $waktu) . ' ' . $bulan[(int) date('n', $waktu)]
+  return date('j', $waktu) . ' ' . (sehati_bahasa() === 'en' ? date('M', $waktu) : $bulan[(int) date('n', $waktu)])
     . ' ' . date('Y', $waktu) . ' · ' . date('H.i', $waktu);
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sehaTI | Notifikasi</title>
+  <title><?= sehati_h('sehaTI | Notifikasi') ?></title>
   <link rel="icon" href="../assets/gambar/brand_sehaTI.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
   <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
@@ -199,36 +200,36 @@ function waktuNotifikasi(string $nilai): string
       <div class="isi-halaman">
         <header class="notif-kepala">
           <div>
-            <h1>Notifikasi</h1>
+            <h1><?= sehati_h('Notifikasi') ?></h1>
             <?php if ($kesalahanNotifikasi === '' && $belumDibaca > 0): ?>
-              <p><strong><?= (int) $belumDibaca ?></strong> notifikasi belum dibaca</p>
+              <p><strong><?= (int) $belumDibaca ?></strong> <?= sehati_h('notifikasi belum dibaca') ?></p>
             <?php elseif ($kesalahanNotifikasi === '' && $daftarNotifikasi): ?>
-              <p>Semua notifikasi sudah dibaca.</p>
+              <p><?= sehati_h('Semua notifikasi sudah dibaca.') ?></p>
             <?php endif; ?>
           </div>
           <?php if ($belumDibaca > 0 && $kesalahanNotifikasi === ''): ?>
             <form method="post" action="notifikasi.php">
               <input type="hidden" name="csrf_token" value="<?= amanNotifikasi($_SESSION['csrf_notifikasi']) ?>">
               <input type="hidden" name="aksi" value="baca_semua">
-              <button class="notif-aksi" type="submit">Tandai semua dibaca</button>
+              <button class="notif-aksi" type="submit"><?= sehati_h('Tandai semua dibaca') ?></button>
             </form>
           <?php endif; ?>
         </header>
 
         <?php if ($kesalahanNotifikasi !== ''): ?>
-          <p class="notif-galat" role="alert"><?= amanNotifikasi($kesalahanNotifikasi) ?></p>
+          <p class="notif-galat" role="alert"><?= amanNotifikasi(sehati_t($kesalahanNotifikasi)) ?></p>
         <?php elseif (!$daftarNotifikasi): ?>
           <section class="notif-kosong" aria-labelledby="notif-kosong-judul">
             <?= ikonMenu('notifikasi') ?>
-            <h2 id="notif-kosong-judul">Belum ada notifikasi</h2>
-            <p>Pesan, tanggapan, dan aktivitas terbaru akan muncul di sini.</p>
+            <h2 id="notif-kosong-judul"><?= sehati_h('Belum ada notifikasi') ?></h2>
+            <p><?= sehati_h('Pesan, tanggapan, dan aktivitas terbaru akan muncul di sini.') ?></p>
           </section>
         <?php else: ?>
           <?php foreach ($kelompokNotifikasi as $kode => $kelompok): ?>
             <?php if (!$kelompok['daftar'])
               continue; ?>
             <section class="notif-grup" aria-labelledby="notif-<?= $kode ?>">
-              <h2 id="notif-<?= $kode ?>"><?= $kelompok['judul'] ?></h2>
+              <h2 id="notif-<?= $kode ?>"><?= sehati_h($kelompok['judul']) ?></h2>
               <ul class="notif-daftar">
                 <?php foreach ($kelompok['daftar'] as $item): ?>
                   <?php
@@ -258,10 +259,10 @@ function waktuNotifikasi(string $nilai): string
             </section>
           <?php endforeach; ?>
           <?php if ($jumlahHalamanNotif > 1): ?>
-            <nav class="sehati-halaman" aria-label="Halaman notifikasi">
-              <?php if ($halamanNotif > 1): ?><a href="?halaman=<?= $halamanNotif - 1 ?>">Sebelumnya</a><?php else: ?><span aria-disabled="true">Sebelumnya</span><?php endif; ?>
-              <span><?= $halamanNotif ?> dari <?= $jumlahHalamanNotif ?></span>
-              <?php if ($halamanNotif < $jumlahHalamanNotif): ?><a href="?halaman=<?= $halamanNotif + 1 ?>">Selanjutnya</a><?php else: ?><span aria-disabled="true">Selanjutnya</span><?php endif; ?>
+            <nav class="sehati-halaman" aria-label="<?= sehati_h('Halaman notifikasi') ?>">
+              <?php if ($halamanNotif > 1): ?><a href="?halaman=<?= $halamanNotif - 1 ?>"><?= sehati_h('Sebelumnya') ?></a><?php else: ?><span aria-disabled="true"><?= sehati_h('Sebelumnya') ?></span><?php endif; ?>
+              <span><?= $halamanNotif ?> <?= sehati_h('dari') ?> <?= $jumlahHalamanNotif ?></span>
+              <?php if ($halamanNotif < $jumlahHalamanNotif): ?><a href="?halaman=<?= $halamanNotif + 1 ?>"><?= sehati_h('Selanjutnya') ?></a><?php else: ?><span aria-disabled="true"><?= sehati_h('Selanjutnya') ?></span><?php endif; ?>
             </nav>
           <?php endif; ?>
         <?php endif; ?>

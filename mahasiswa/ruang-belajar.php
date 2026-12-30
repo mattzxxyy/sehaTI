@@ -109,7 +109,7 @@ function rbStatus(array $r): string
 function rbOptions(array $values, string $selected): void
 {
     foreach ($values as $v)
-        echo '<option' . ($selected === $v ? ' selected' : '') . '>' . rbE($v) . '</option>';
+        echo '<option value="' . rbE($v) . '"' . ($selected === $v ? ' selected' : '') . '>' . sehati_h($v) . '</option>';
 }
 // Menyusun formulir pembuatan atau perubahan ruang sesuai data yang diberikan.
 function rbRoomForm(?array $r): void
@@ -119,24 +119,24 @@ function rbRoomForm(?array $r): void
     $start = $r['mulai_pada'] ?? $now->format('Y-m-d H:i:s');
     $end = $r['selesai_pada'] ?? $now->modify('+1 hour')->format('Y-m-d H:i:s'); ?>
     <section class="rb-card rb-form-card">
-        <h2><?= $id ? 'Ubah ruang belajar' : 'Buat ruang belajar' ?></h2>
-        <p class="rb-muted">Isi informasi ruang dan jadwal pertemuan dalam WIB. Nama pembuat diambil dari akunmu.</p>
+        <h2><?= $id ? sehati_t('Ubah ruang belajar') : sehati_t('Buat ruang belajar') ?></h2>
+        <p class="rb-muted"><?= sehati_h('Isi informasi ruang dan jadwal pertemuan dalam WIB. Nama pembuat diambil dari akunmu.') ?></p>
         <form method="post" action="ruang-belajar.php" class="rb-form" data-schedule>
             <?= rbHidden($id ? 'edit_ruang' : 'buat_ruang', $id) ?>
-            <label>Nama ruang / mata kuliah<input name="nama" maxlength="80" required value="<?= rbE($r['nama'] ?? '') ?>"
-                    placeholder="Contoh: Pemrograman Dasar"></label>
-            <label>Kategori<select name="kategori"
+            <label><?= sehati_h('Nama ruang / mata kuliah') ?><input name="nama" maxlength="80" required value="<?= rbE($r['nama'] ?? '') ?>"
+                    placeholder="<?= sehati_h('Contoh: Pemrograman Dasar') ?>"></label>
+            <label><?= sehati_h('Kategori') ?><select name="kategori"
                     required><?php rbOptions(RB_KATEGORI, $r['kategori'] ?? 'Teknologi'); ?></select></label>
-            <label>Deskripsi<textarea name="deskripsi" maxlength="240" rows="3" required
-                    placeholder="Apa yang akan dipelajari?"><?= rbE($r['deskripsi'] ?? '') ?></textarea></label>
-            <div class="rb-date-grid"><label>Mulai (WIB)<input type="datetime-local" name="mulai" required
+            <label><?= sehati_h('Deskripsi') ?><textarea name="deskripsi" maxlength="240" rows="3" required
+                    placeholder="<?= sehati_h('Apa yang akan dipelajari?') ?>"><?= rbE($r['deskripsi'] ?? '') ?></textarea></label>
+            <div class="rb-date-grid"><label><?= sehati_h('Mulai (WIB)') ?><input type="datetime-local" name="mulai" required
                         <?= !$id ? 'min="' . date('Y-m-d') . 'T00:00"' : '' ?>
-                        value="<?= rbE(date('Y-m-d\TH:i', strtotime($start))) ?>"></label><label>Selesai (WIB)<input
+                        value="<?= rbE(date('Y-m-d\TH:i', strtotime($start))) ?>"></label><label><?= sehati_h('Selesai (WIB)') ?><input
                         type="datetime-local" name="selesai" required
                         value="<?= rbE(date('Y-m-d\TH:i', strtotime($end))) ?>"></label></div>
             <small class="rb-muted" data-duration></small>
-            <div class="rb-form-actions"><a class="rb-btn rb-outline" href="<?= rbE(rbUrl($id)) ?>">Batal</a><button
-                    class="rb-btn rb-primary" type="submit"><?= $id ? 'Simpan perubahan' : 'Buat ruang' ?></button></div>
+            <div class="rb-form-actions"><a class="rb-btn rb-outline" href="<?= rbE(rbUrl($id)) ?>"><?= sehati_h('Batal') ?></a><button
+                    class="rb-btn rb-primary" type="submit"><?= $id ? sehati_t('Simpan perubahan') : sehati_t('Buat ruang') ?></button></div>
         </form>
     </section><?php }
 // Menyusun editor diskusi untuk mode publikasi atau perubahan postingan.
@@ -144,22 +144,22 @@ function rbTopicForm(int $room, ?array $t = null): void
 { ?>
     <form method="post" action="ruang-belajar.php" class="rb-form" data-draft>
         <?= rbHidden($t ? 'edit_topik' : 'buat_topik', $room, (int) ($t['id'] ?? 0)) ?>
-        <label>Kategori<select
+        <label><?= sehati_h('Kategori') ?><select
                 name="kategori"><?php rbOptions(RB_DISKUSI, $t['kategori'] ?? 'Diskusi Materi'); ?></select></label>
-        <label>Judul<input name="judul" maxlength="80" required placeholder="Apa yang ingin kamu diskusikan?"
+        <label><?= sehati_h('Judul') ?><input name="judul" maxlength="80" required placeholder="<?= sehati_h('Apa yang ingin kamu diskusikan?') ?>"
                 value="<?= rbE($t['judul'] ?? '') ?>"></label>
-        <label>Isi diskusi<textarea name="isi" maxlength="5000" rows="3" required
-                placeholder="Tulis pertanyaan atau bagikan materi..."><?= rbE($t['isi'] ?? '') ?></textarea></label>
+        <label><?= sehati_h('Isi diskusi') ?><textarea name="isi" maxlength="5000" rows="3" required
+                placeholder="<?= sehati_h('Tulis pertanyaan atau bagikan materi...') ?>"><?= rbE($t['isi'] ?? '') ?></textarea></label>
         <div class="rb-form-actions"><button class="rb-btn rb-primary"
-                type="submit"><?= $t ? 'Simpan perubahan' : 'Terbitkan' ?></button></div>
+                type="submit"><?= $t ? sehati_t('Simpan perubahan') : sehati_t('Terbitkan') ?></button></div>
     </form><?php }
 // Merender setiap diskusi, informasi penulis, reaksi, menu tindakan, dan panel komentar sesuai hak akses.
 function rbFeed(array $topics, int $roomId, bool $owner): void
 {
     global $idSaya, $openComment, $akun;
     if (!$topics) { ?>
-        <div class="rb-empty"><?= rbIcon('chat') ?><strong>Belum ada diskusi yang ditampilkan.</strong>
-            <p>Mulai diskusi pertama di ruang ini.</p>
+        <div class="rb-empty"><?= rbIcon('chat') ?><strong><?= sehati_h('Belum ada diskusi yang ditampilkan.') ?></strong>
+            <p><?= sehati_h('Mulai diskusi pertama di ruang ini.') ?></p>
         </div><?php return;
     }
     foreach ($topics as $t) {
@@ -169,17 +169,15 @@ function rbFeed(array $topics, int $roomId, bool $owner): void
             <div class="rb-post-head"><?= sehatiAvatar((int) $t['mahasiswa_id'], (string) $t['nama'], 'rb-avatar') ?>
                 <div class="rb-author"><strong><?= rbE($t['nama']) ?></strong><small>TI <?= rbE($t['angkatan']) ?> ·
                         <?= rbE(rbTanggal($t['dibuat_pada'])) ?></small></div><span
-                    class="rb-category"><?= rbE($t['kategori']) ?></span>
+                    class="rb-category"><?= rbE(sehati_t($t['kategori'])) ?></span>
                 <?php if ($mine || $owner): ?>
                     <details class="rb-menu">
-                        <summary aria-label="Opsi diskusi"><?= rbIcon('dots') ?></summary>
+                        <summary aria-label="<?= sehati_h('Opsi diskusi') ?>"><?= rbIcon('dots') ?></summary>
                         <div class="rb-menu-content"><?php if ($mine): ?><a
-                                    href="<?= rbE(rbUrl($roomId, ['mode' => 'edit_topik', 'topik' => $tid])) ?>">Ubah
-                                    diskusi</a><?php endif; ?>
+                                    href="<?= rbE(rbUrl($roomId, ['mode' => 'edit_topik', 'topik' => $tid])) ?>"><?= sehati_h('Ubah diskusi') ?></a><?php endif; ?>
                             <form method="post" action="ruang-belajar.php"
-                                data-confirm="Hapus diskusi ini beserta komentar dan tanda suka?">
-                                <?= rbHidden('hapus_topik', $roomId, $tid) ?><button class="rb-danger" type="submit">Hapus
-                                    diskusi</button></form>
+                                data-confirm="<?= sehati_h('Hapus diskusi ini beserta komentar dan tanda suka?') ?>">
+                                <?= rbHidden('hapus_topik', $roomId, $tid) ?><button class="rb-danger" type="submit"><?= sehati_h('Hapus diskusi') ?></button></form>
                         </div>
                     </details><?php endif; ?>
             </div>
@@ -189,14 +187,14 @@ function rbFeed(array $topics, int $roomId, bool $owner): void
                 <form method="post" action="ruang-belajar.php" data-reaction><?= rbHidden('suka', $roomId, $tid) ?><button
                         class="rb-action <?= $t['disukai'] ? 'rb-liked' : '' ?>" aria-pressed="<?= $t['disukai'] ? 'true' : 'false' ?>"
                         aria-label="<?= $t['disukai'] ? 'Batalkan suka' : 'Sukai diskusi' ?>" type="submit"><?= rbIcon('heart') ?>
-                        Suka <span class="rb-action-count" data-like-count><?= (int) $t['jumlah_suka'] ?></span></button></form>
+                        <?= sehati_h('Suka') ?> <span class="rb-action-count" data-like-count><?= (int) $t['jumlah_suka'] ?></span></button></form>
                 <details class="rb-comments" id="komentar-<?= $tid ?>" <?= $openComment === $tid ? 'open' : '' ?>>
-                    <summary class="rb-action"><?= rbIcon('chat') ?> Komentar <span
+                    <summary class="rb-action"><?= rbIcon('chat') ?> <?= sehati_h('Komentar') ?> <span
                             class="rb-action-count"><?= (int) $t['jumlah_komentar'] ?></span></summary>
                     <div class="rb-comment-panel">
                         <div class="rb-comment-list">
                             <?php if (!(int) $t['jumlah_komentar']): ?>
-                                <p class="rb-comment-empty">Belum ada komentar.</p><?php endif; ?>
+                                <p class="rb-comment-empty"><?= sehati_h('Belum ada komentar.') ?></p><?php endif; ?>
                             <?php foreach (rbComments($tid) as $c): ?>
                                 <div class="rb-comment sh-komentar">
                                     <?= sehatiAvatar((int) $c['mahasiswa_id'], (string) $c['nama'], 'sh-avatar-komentar') ?>
@@ -204,8 +202,8 @@ function rbFeed(array $topics, int $roomId, bool $owner): void
                                         <div class="sh-komentar-balon"><strong><?= rbE($c['nama']) ?></strong><p><?= rbE($c['isi']) ?></p></div>
                                         <div class="sh-komentar-aksi"><time datetime="<?= rbE(str_replace(' ', 'T', $c['dibuat_pada'])) ?>"><?= rbE(date('d/m/Y · H:i', strtotime($c['dibuat_pada']))) ?></time>
                                         <?php if ($owner || (int) $c['mahasiswa_id'] === $idSaya): ?>
-                                            <form method="post" action="ruang-belajar.php" data-confirm="Hapus komentar ini?">
-                                                <?= rbHidden('hapus_komentar', $roomId, $tid) ?><input type="hidden" name="komentar_id" value="<?= (int) $c['id'] ?>"><button class="sh-link sh-hapus" type="submit">Hapus</button>
+                                            <form method="post" action="ruang-belajar.php" data-confirm="<?= sehati_h('Hapus komentar ini?') ?>">
+                                                <?= rbHidden('hapus_komentar', $roomId, $tid) ?><input type="hidden" name="komentar_id" value="<?= (int) $c['id'] ?>"><button class="sh-link sh-hapus" type="submit"><?= sehati_h('Hapus') ?></button>
                                             </form>
                                         <?php endif; ?></div>
                                     </div>
@@ -215,8 +213,8 @@ function rbFeed(array $topics, int $roomId, bool $owner): void
                             <?= rbHidden('komentar', $roomId, $tid) ?>
                             <div class="sh-komposer-komentar">
                                 <?= sehatiAvatar($idSaya, (string) $akun['nama'], 'sh-avatar-komentar') ?>
-                                <textarea name="isi" maxlength="1500" required rows="2" aria-label="Tulis komentar" placeholder="Tulis komentar..."></textarea>
-                                <button class="sh-kirim" type="submit" aria-label="Kirim komentar" title="Kirim komentar"><svg class="ikon-menu" aria-hidden="true"><use href="../assets/ikon/mahasiswa.svg#kirim"></use></svg></button>
+                                <textarea name="isi" maxlength="1500" required rows="2" aria-label="<?= sehati_h('Tulis komentar') ?>" placeholder="<?= sehati_h('Tulis komentar...') ?>"></textarea>
+                                <button class="sh-kirim" type="submit" aria-label="<?= sehati_h('Kirim komentar') ?>" title="<?= sehati_h('Kirim komentar') ?>"><svg class="ikon-menu" aria-hidden="true"><use href="../assets/ikon/mahasiswa.svg#kirim"></use></svg></button>
                             </div>
                         </form>
                     </div>
@@ -245,12 +243,12 @@ function rbFeedHalaman(
     if ($sebelum > 0 || $tujuan > 0 || $adaBerikutnya):
         ?>
         <nav class="rb-pagination"
-             aria-label="Navigasi diskusi">
+             aria-label="<?= sehati_h('Navigasi diskusi') ?>">
 
             <?php if ($sebelum > 0 || $tujuan > 0): ?>
                 <a class="rb-btn rb-outline"
                    href="<?= rbE(rbUrl($roomId)) ?>">
-                    Diskusi terbaru
+                    <?= sehati_h('Diskusi terbaru') ?>
                 </a>
             <?php endif; ?>
 
@@ -259,7 +257,7 @@ function rbFeedHalaman(
                    href="<?= rbE(rbUrl($roomId, [
                        'sebelum' => (int) end($tampil)['id']
                    ])) ?>">
-                    Lihat diskusi sebelumnya
+                    <?= sehati_h('Lihat diskusi sebelumnya') ?>
                 </a>
             <?php endif; ?>
 
@@ -279,18 +277,19 @@ if (rbInput('fragmen', $_GET) === 'feed') {
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= rbE($room['nama'] ?? 'Ruang Belajar') ?> | sehaTI</title>
+    <title><?= rbE($room['nama'] ?? sehati_t('Ruang Belajar')) ?> | sehaTI</title>
     <link rel="icon" type="image/png" href="../assets/gambar/brand_sehaTI.png?v=2">
     <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
     <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
     <link rel="stylesheet" href="../assets/css/mahasiswa/ruang-belajar.css?v=final2">
     <script src="../assets/js/umum/menu-navigasi.js?v=ui20261124c" defer></script>
-    <script src="../assets/js/mahasiswa/ruang-belajar.js?v=ui20261124c" defer></script>
+    <script src="../assets/js/mahasiswa/ruang-belajar.js?v=bahasa1" defer></script>
   <link rel="stylesheet" href="../assets/css/umum/responsif-mahasiswa.css?v=ui20261124c">
   <link rel="stylesheet" href="../assets/css/mahasiswa/detail-mahasiswa.css?v=final1">
   <link rel="stylesheet" href="../assets/css/umum/ponsel-sehati.css?v=20261124-mobile1">
@@ -304,37 +303,37 @@ if (rbInput('fragmen', $_GET) === 'feed') {
                     <header class="rb-head">
                         <div><?php if ($roomId || $mode === 'buat'): ?><a class="rb-back"
                                     href="<?= rbE(rbUrl($mode === 'edit_ruang' || $mode === 'edit_topik' ? $roomId : 0)) ?>"><?= rbIcon('back') ?>
-                                    <?= $mode === 'edit_ruang' || $mode === 'edit_topik' ? 'Kembali ke ruang' : 'Ruang Belajar' ?></a><?php endif; ?>
-                            <h1><?= rbE($room['nama'] ?? 'Ruang Belajar') ?></h1>
-                            <p><?= $room ? 'Belajar dan berdiskusi bersama anggota ruang.' : 'Temukan kelompok belajar dan diskusi bersama mahasiswa TI.' ?>
+                                    <?= $mode === 'edit_ruang' || $mode === 'edit_topik' ? sehati_t('Kembali ke ruang') : sehati_t('Ruang Belajar') ?></a><?php endif; ?>
+                            <h1><?= rbE($room['nama'] ?? sehati_t('Ruang Belajar')) ?></h1>
+                            <p><?= $room ? sehati_t('Belajar dan berdiskusi bersama anggota ruang.') : sehati_t('Temukan kelompok belajar dan diskusi bersama mahasiswa TI.') ?>
                             </p>
                         </div><?php if (!$roomId && $mode !== 'buat' && !$error): ?><a class="rb-btn rb-primary"
-                                href="ruang-belajar.php?mode=buat">Buat ruang</a><?php endif; ?>
+                                href="ruang-belajar.php?mode=buat"><?= sehati_h('Buat ruang') ?></a><?php endif; ?>
                     </header>
                     <div id="rb-notice" class="rb-notice <?= $flash && !$flash['ok'] ? 'rb-error' : '' ?>" role="status"
-                        <?= !$flash ? 'hidden' : '' ?>><?= rbE($flash['msg'] ?? '') ?></div>
+                        <?= !$flash ? 'hidden' : '' ?>><?= rbE(sehati_t($flash['msg'] ?? '')) ?></div>
                     <?php if ($error): ?>
-                        <div class="rb-notice rb-error" role="alert"><?= rbE($error) ?></div>
+                        <div class="rb-notice rb-error" role="alert"><?= rbE(sehati_t($error)) ?></div>
                     <?php elseif ($mode === 'buat' && !$roomId): rbRoomForm(null);
                     elseif ($mode === 'edit_ruang' && $owner): rbRoomForm($room);
                     elseif ($mode === 'edit_topik' && $isMember): $edit = rbQuery('SELECT * FROM topik_belajar WHERE id=? AND ruang_id=? AND mahasiswa_id=?', [rbId($_GET['topik'] ?? 0), $roomId, $idSaya])->fetch(PDO::FETCH_ASSOC);
                         if ($edit): ?>
                             <section class="rb-card rb-form-card">
-                                <h2>Ubah diskusi</h2><?php rbTopicForm($roomId, $edit); ?>
+                                <h2><?= sehati_h('Ubah diskusi') ?></h2><?php rbTopicForm($roomId, $edit); ?>
                             </section><?php else: ?>
-                            <p class="rb-notice rb-error">Diskusi tidak tersedia atau bukan milikmu.</p><?php endif;
+                            <p class="rb-notice rb-error"><?= sehati_h('Diskusi tidak tersedia atau bukan milikmu.') ?></p><?php endif;
                     elseif (!$roomId): ?>
-                        <nav class="rb-tabs" aria-label="Daftar ruang"><a href="<?= rbE(rbUrl(0, ['tab' => 'semua'])) ?>"
-                                <?= $tab === 'semua' ? 'aria-current="page"' : '' ?>>Semua ruang</a><a
-                                href="<?= rbE(rbUrl(0, ['tab' => 'ikut'])) ?>" <?= $tab === 'ikut' ? 'aria-current="page"' : '' ?>>Ruang saya</a></nav>
+                        <nav class="rb-tabs" aria-label="<?= sehati_h('Daftar ruang') ?>"><a href="<?= rbE(rbUrl(0, ['tab' => 'semua'])) ?>"
+                                <?= $tab === 'semua' ? 'aria-current="page"' : '' ?>><?= sehati_h('Semua ruang') ?></a><a
+                                href="<?= rbE(rbUrl(0, ['tab' => 'ikut'])) ?>" <?= $tab === 'ikut' ? 'aria-current="page"' : '' ?>><?= sehati_h('Ruang saya') ?></a></nav>
                         <div class="rb-list-title">
-                            <h2><?= $tab === 'ikut' ? 'Ruang yang diikuti' : 'Temukan ruang belajar' ?></h2>
-                            <span><?= count($rooms) ?> ruang</span>
+                            <h2><?= $tab === 'ikut' ? sehati_t('Ruang yang diikuti') : sehati_t('Temukan ruang belajar') ?></h2>
+                            <span><?= count($rooms) ?> <?= sehati_h('ruang') ?></span>
                         </div>
                         <?php if (!$rooms): ?>
-                            <div class="rb-empty"><?= rbIcon('book') ?><strong>Belum ada ruang yang ditampilkan.</strong>
-                                <p>Buat ruang belajar baru untuk mulai berdiskusi.</p><a href="ruang-belajar.php?mode=buat"
-                                    class="rb-btn rb-primary">Buat ruang</a>
+                            <div class="rb-empty"><?= rbIcon('book') ?><strong><?= sehati_h('Belum ada ruang yang ditampilkan.') ?></strong>
+                                <p><?= sehati_h('Buat ruang belajar baru untuk mulai berdiskusi.') ?></p><a href="ruang-belajar.php?mode=buat"
+                                    class="rb-btn rb-primary"><?= sehati_h('Buat ruang') ?></a>
                             </div><?php endif; ?>
                         <div class="rb-room-list"><?php foreach ($rooms as $r):
                             $rid = (int) $r['id'];
@@ -343,74 +342,71 @@ if (rbInput('fragmen', $_GET) === 'feed') {
                                     <div class="rb-room-main">
                                         <div class="rb-room-title"><a
                                                 href="<?= rbE(rbUrl($rid)) ?>"><?= rbE($r['nama']) ?></a><span
-                                                class="rb-category"><?= rbE($r['kategori']) ?></span></div>
+                                                class="rb-category"><?= rbE(sehati_t($r['kategori'])) ?></span></div>
                                         <p><?= rbE($r['deskripsi']) ?></p>
                                         <div class="rb-meta"><span><?= rbIcon('people') ?>         <?= (int) $r['anggota'] ?>
-                                                anggota</span><span><?= rbIcon('chat') ?>         <?= (int) $r['diskusi'] ?>
-                                                diskusi</span><span><?= rbE(rbStatus($r)) ?></span></div>
+                                                <?= sehati_h('anggota') ?></span><span><?= rbIcon('chat') ?>         <?= (int) $r['diskusi'] ?>
+                                                <?= sehati_h('diskusi') ?></span><span><?= rbE(sehati_t(rbStatus($r))) ?></span></div>
                                         <div class="rb-meta rb-schedule"><?= rbIcon('calendar') ?><span><?= rbE(rbSchedule($r)) ?></span></div>
                                     </div>
                                     <div class="rb-room-actions"><?php if ($joined): ?><a class="rb-btn rb-primary"
-                                                href="<?= rbE(rbUrl($rid)) ?>">Masuk</a><?php else: ?>
+                                                href="<?= rbE(rbUrl($rid)) ?>"><?= sehati_bahasa() === 'en' ? 'Open room' : 'Masuk' ?></a><?php else: ?>
                                             <form method="post" action="ruang-belajar.php"><?= rbHidden('gabung', $rid) ?><button
-                                                    type="submit" class="rb-btn rb-outline">Gabung</button>
-                                            </form><a class="rb-link" href="<?= rbE(rbUrl($rid)) ?>">Lihat ruang</a><?php endif; ?>
+                                                    type="submit" class="rb-btn rb-outline"><?= sehati_h('Gabung') ?></button>
+                                            </form><a class="rb-link" href="<?= rbE(rbUrl($rid)) ?>"><?= sehati_h('Lihat ruang') ?></a><?php endif; ?>
                                     </div>
                                 </article><?php endforeach; ?>
                         </div>
                     <?php else: ?>
                         <section class="rb-card rb-room-info">
                             <div class="rb-room-info-top"><span class="rb-room-icon"><?= rbIcon('book') ?></span>
-                                <div><span class="rb-category"><?= rbE($room['kategori']) ?></span>
-                                    <p class="rb-muted">Dibuat oleh <?= rbE($room['pembuat'] ?? 'Mahasiswa') ?></p>
+                                <div><span class="rb-category"><?= rbE(sehati_t($room['kategori'])) ?></span>
+                                    <p class="rb-muted"><?= sehati_h('Dibuat oleh') ?> <?= rbE($room['pembuat'] ?? sehati_t('Mahasiswa')) ?></p>
                                 </div>
                                 <div class="rb-room-actions"><?php if ($owner): ?><a class="rb-btn rb-outline"
-                                            href="<?= rbE(rbUrl($roomId, ['mode' => 'edit_ruang'])) ?>">Ubah
-                                            ruang</a><?php elseif ($isMember): ?>
+                                            href="<?= rbE(rbUrl($roomId, ['mode' => 'edit_ruang'])) ?>"><?= sehati_h('Ubah ruang') ?></a><?php elseif ($isMember): ?>
                                         <form method="post" action="ruang-belajar.php"
-                                            data-confirm="Keluar dari ruang belajar ini?">
+                                            data-confirm="<?= sehati_h('Keluar dari ruang belajar ini?') ?>">
                                             <?= rbHidden('keluar', $roomId) ?><button type="submit"
-                                                class="rb-btn rb-outline rb-danger">Keluar</button></form><?php else: ?>
+                                                class="rb-btn rb-outline rb-danger"><?= sehati_bahasa() === 'en' ? 'Leave room' : 'Keluar' ?></button></form><?php else: ?>
                                         <form method="post" action="ruang-belajar.php"><?= rbHidden('gabung', $roomId) ?><button
-                                                type="submit" class="rb-btn rb-primary">Gabung
-                                                ruang</button></form><?php endif; ?>
+                                                type="submit" class="rb-btn rb-primary"><?= sehati_h('Gabung ruang') ?></button></form><?php endif; ?>
                                 </div>
                             </div>
                             <p class="rb-description"><?= rbE($room['deskripsi']) ?></p>
                             <div class="rb-meta"><span><?= rbIcon('people') ?> <span
-                                        data-member-count><?= (int) $room['anggota'] ?></span> anggota</span><span
-                                    data-room-status><?= rbE(rbStatus($room)) ?></span></div>
+                                        data-member-count><?= (int) $room['anggota'] ?></span> <?= sehati_h('anggota') ?></span><span
+                                    data-room-status><?= rbE(sehati_t(rbStatus($room))) ?></span></div>
                             <div class="rb-meta rb-schedule"><?= rbIcon('calendar') ?><span><?= rbE(rbSchedule($room)) ?></span></div>
                         </section>
                         <?php if (!$isMember): ?>
-                            <div class="rb-empty"><?= rbIcon('chat') ?><strong>Gabung ruang untuk melihat diskusi.</strong>
-                                <p>Anggota dapat membuat diskusi, menyukai postingan, dan memberi komentar.</p>
+                            <div class="rb-empty"><?= rbIcon('chat') ?><strong><?= sehati_h('Gabung ruang untuk melihat diskusi.') ?></strong>
+                                <p><?= sehati_h('Anggota dapat membuat diskusi, menyukai postingan, dan memberi komentar.') ?></p>
                             </div><?php else: ?>
-                            <nav class="rb-tabs" aria-label="Isi ruang"><a href="<?= rbE(rbUrl($roomId)) ?>"
-                                    <?= $mode !== 'anggota' ? 'aria-current="page"' : '' ?>>Diskusi</a><a
+                            <nav class="rb-tabs" aria-label="<?= sehati_h('Isi ruang') ?>"><a href="<?= rbE(rbUrl($roomId)) ?>"
+                                    <?= $mode !== 'anggota' ? 'aria-current="page"' : '' ?>><?= sehati_h('Diskusi') ?></a><a
                                     href="<?= rbE(rbUrl($roomId, ['mode' => 'anggota'])) ?>"
-                                    <?= $mode === 'anggota' ? 'aria-current="page"' : '' ?>>Anggota <span
+                                    <?= $mode === 'anggota' ? 'aria-current="page"' : '' ?>><?= sehati_h('Anggota') ?> <span
                                         class="rb-tab-count"><?= (int) $room['anggota'] ?></span></a></nav>
                             <?php if ($mode === 'anggota'): ?>
                                 <section class="rb-member-list"><?php foreach ($members as $m): ?>
                                         <div class="rb-member"><?= sehatiAvatar((int) $m['id'], (string) $m['nama'], 'rb-avatar') ?>
-                                            <div><strong><?= rbE($m['nama']) ?></strong><small>Angkatan
+                                            <div><strong><?= rbE($m['nama']) ?></strong><small><?= sehati_h('Angkatan') ?>
                                                     <?= rbE($m['angkatan']) ?></small></div>
                                             <?php if ((int) $m['id'] === (int) $room['pembuat_id']): ?><span
-                                                    class="rb-category">Pembuat</span><?php endif; ?>
+                                                    class="rb-category"><?= sehati_h('Pembuat') ?></span><?php endif; ?>
                                         </div><?php endforeach; ?>
                                 </section>
                             <?php else: ?>
                                 <section class="rb-card rb-composer" aria-labelledby="rb-judul-penulis">
                                     <div class="rb-composer-head"><?= sehatiAvatar($idSaya, (string) $akun['nama'], 'rb-avatar') ?>
                                         <div>
-                                            <h2 id="rb-judul-penulis">Buat postingan</h2><small><?= rbE($akun['nama']) ?> ·
-                                                Diskusi</small>
+                                            <h2 id="rb-judul-penulis"><?= sehati_h('Buat postingan') ?></h2><small><?= rbE($akun['nama']) ?> <?= sehati_h('· Diskusi') ?></small>
                                         </div>
                                     </div><?php rbTopicForm($roomId); ?>
                                 </section>
                                 <div class="rb-list-title">
-                                    <h2>Diskusi</h2>
+                                    <h2><?= sehati_h('Diskusi') ?></h2>
                                 </div>
                                 <div id="rb-feed" data-feed><?php rbFeedHalaman($topics, $roomId, $owner); ?></div>
                             <?php endif; endif; endif; ?>

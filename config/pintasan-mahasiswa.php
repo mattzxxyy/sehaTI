@@ -31,59 +31,59 @@ function ikonMenu(string $nama): string
     . teksMenu($nama) . '"></use></svg>';
 }
 ?>
-<a class="lompat-konten" href="#konten">Langsung ke konten</a>
+<a class="lompat-konten" href="#konten"><?= sehati_h('Langsung ke konten') ?></a>
 <div class="bilah-ponsel">
-  <a class="merek-sehati" href="Home.php" aria-label="sehaTI, Beranda">
+  <a class="merek-sehati" href="Home.php" aria-label="<?= sehati_h('sehaTI, Beranda') ?>">
     <img src="../assets/gambar/brand_sehaTI.png" alt="" width="32" height="32"><span>seha<b>TI</b></span>
   </a>
-  <a class="cari-ponsel sehati-notif-ponsel" href="notifikasi.php" aria-label="Notifikasi"
-    title="Notifikasi"><?= ikonMenu('notifikasi') ?></a>
-  <a class="cari-ponsel" href="cari.php" aria-label="Cari"><?= ikonMenu('cari') ?></a>
+  <a class="cari-ponsel sehati-notif-ponsel" href="notifikasi.php" aria-label="<?= sehati_h('Notifikasi') ?>"
+    title="<?= sehati_h('Notifikasi') ?>"><?= ikonMenu('notifikasi') ?></a>
+  <a class="cari-ponsel" href="cari.php" aria-label="<?= sehati_h('Cari') ?>"><?= ikonMenu('cari') ?></a>
   <button class="buka-menu" type="button" aria-controls="menu-mahasiswa" aria-expanded="false" aria-label="Menu"
     hidden><?= ikonMenu('menu') ?> <span>Menu</span></button>
 </div>
-<aside class="sidebar" id="menu-mahasiswa" aria-label="Navigasi mahasiswa">
+<aside class="sidebar" id="menu-mahasiswa" aria-label="<?= sehati_h('Navigasi mahasiswa') ?>">
   <div class="bagian-atas">
-    <a class="merek-sehati" href="Home.php" aria-label="sehaTI, Beranda">
+    <a class="merek-sehati" href="Home.php" aria-label="<?= sehati_h('sehaTI, Beranda') ?>">
       <img src="../assets/gambar/brand_sehaTI.png" alt="" width="40" height="40"><span>seha<b>TI</b></span>
     </a>
     <form class="pencarian" action="cari.php" method="get" role="search">
       <span class="ikon-cari"><?= ikonMenu('cari') ?></span>
-      <input type="search" autocomplete="off" name="q" maxlength="80" placeholder="Cari di sehaTI"
-        aria-label="Cari di sehaTI" value="<?= teksMenu((string) ($kataKunci ?? '')) ?>">
+      <input type="search" autocomplete="off" name="q" maxlength="80" placeholder="<?= sehati_h('Cari di sehaTI') ?>"
+        aria-label="<?= sehati_h('Cari di sehaTI') ?>" value="<?= teksMenu((string) ($kataKunci ?? '')) ?>">
     </form>
     <?php foreach (['Menu utama' => $utamaMenu, 'Bantuan dan pengaturan' => $akunMenu] as $judulMenu => $tautanMenu): ?>
-      <nav class="<?= $judulMenu === 'Menu utama' ? 'menu-utama' : 'menu-bantuan' ?>" aria-label="<?= $judulMenu ?>">
+      <nav class="<?= $judulMenu === 'Menu utama' ? 'menu-utama' : 'menu-bantuan' ?>" aria-label="<?= sehati_h($judulMenu) ?>">
         <?php foreach ($tautanMenu as $ruteMenu => [$ikonItemMenu, $labelItemMenu]): ?>
           <a class="tautan-menu" href="<?= $ruteMenu ?>" <?= $ruteMenu === $halamanMenu ? 'aria-current="page"' : '' ?>>
-            <?= ikonMenu($ikonItemMenu) ?><span><?= teksMenu($labelItemMenu) ?></span>
+            <?= ikonMenu($ikonItemMenu) ?><span><?= teksMenu(sehati_t($labelItemMenu)) ?></span>
           </a>
         <?php endforeach; ?>
       </nav>
       <?php if ($judulMenu === 'Menu utama'): ?>
-        <a class="tulis-menu" href="Home.php?buat=1" <?= $halamanMenu === 'Home.php' ? 'aria-haspopup="dialog" aria-controls="buat-postingan"' : '' ?>>Buat Postingan</a>
+        <a class="tulis-menu" href="Home.php?buat=1" <?= $halamanMenu === 'Home.php' ? 'aria-haspopup="dialog" aria-controls="buat-postingan"' : '' ?>><?= sehati_h('Buat Postingan') ?></a>
       <?php endif; ?>
     <?php endforeach; ?>
   </div>
   <div class="profile">
     <a href="Pengaturan.php">
       <?= sehatiAvatar((int) ($_SESSION['mahasiswa_id'] ?? 0), $namaMenu, 'avatar-menu') ?>
-      <span><strong><?= teksMenu($namaMenu) ?></strong><small>Angkatan <?= teksMenu($angkatanMenu) ?></small></span>
+      <span><strong><?= teksMenu($namaMenu) ?></strong><small><?= sehati_h('Angkatan') ?> <?= teksMenu($angkatanMenu) ?></small></span>
     </a>
     <form action="Home.php" method="post">
       <input type="hidden" name="aksi" value="keluar">
       <input type="hidden" name="csrf_token" value="<?= teksMenu(sehati_token_keluar()) ?>">
-      <button class="tombol-keluar" type="submit" aria-label="Keluar" title="Keluar"><?= ikonMenu('keluar') ?></button>
+      <button class="tombol-keluar" type="submit" aria-label="<?= sehati_h('Keluar') ?>" title="<?= sehati_h('Keluar') ?>"><?= ikonMenu('keluar') ?></button>
     </form>
   </div>
 </aside>
 <div class="latar-menu-ponsel" hidden aria-hidden="true"></div>
-<nav class="pintasan-ponsel" aria-label="Pintasan mahasiswa">
+<nav class="pintasan-ponsel" aria-label="<?= sehati_h('Pintasan mahasiswa') ?>">
   <?php foreach (['Home.php', 'teman.php', 'pesan.php', 'ruang-belajar.php'] as $ruteMenu): ?>
     <a href="<?= $ruteMenu ?>" <?= $ruteMenu === $halamanMenu ? 'aria-current="page"' : '' ?>>
-      <?= ikonMenu($utamaMenu[$ruteMenu][0]) ?><span><?= $ruteMenu === 'ruang-belajar.php' ? 'Belajar' : $utamaMenu[$ruteMenu][1] ?></span>
+      <?= ikonMenu($utamaMenu[$ruteMenu][0]) ?><span><?= sehati_h($ruteMenu === 'ruang-belajar.php' ? 'Belajar' : $utamaMenu[$ruteMenu][1]) ?></span>
     </a>
   <?php endforeach; ?>
 </nav>
 <!-- Indikator notifikasi sidebar -->
-<script src="../assets/js/umum/notifikasi-sidebar.js?v=final1" defer></script>
+<script src="../assets/js/umum/notifikasi-sidebar.js?v=bahasa1" defer></script>

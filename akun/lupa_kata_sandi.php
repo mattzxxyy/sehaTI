@@ -110,13 +110,14 @@ function aman(string $nilai): string
 ?>
 
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="sehaTI, media sosial mahasiswa Teknologi Informasi USU.">
-  <title>Bantuan Akun | sehaTI</title>
+  <title><?= sehati_h('Bantuan Akun | sehaTI') ?></title>
   <link rel="icon" type="image/png" sizes="any" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="../assets/css/akun/lupa-kata-sandi.css">
@@ -130,7 +131,7 @@ function aman(string $nilai): string
       <!-- Panel pengenalan menampilkan identitas visual dan ilustrasi penggunaan sehaTI. -->
       <section
         class="col-lg-7 d-none d-lg-flex flex-column justify-content-between panel-kiri px-4 px-xl-5 py-3 py-xl-4"
-        aria-label="Pengenalan sehaTI">
+        aria-label="<?= sehati_h('Pengenalan sehaTI') ?>">
         <header class="d-flex align-items-center gap-2">
           <img src="../assets/gambar/brand_sehaTI.png" alt="" class="logo-simbol">
           <img src="../assets/gambar/tulisan_sehaTI.png" alt="sehaTI" class="logo-tulisan">
@@ -139,53 +140,51 @@ function aman(string $nilai): string
           <div class="konten-kiri-naik">
             <div class="text-center mb-3">
               <h2 class="judul-kiri d-flex flex-wrap justify-content-center column-gap-2 mb-2">
-                <span>Satu Rasa,</span><span class="satu-hati">Satu Hati,</span><span class="satu-ti">Satu TI.</span>
+                <span><?= sehati_h('Satu Rasa,') ?></span><span class="satu-hati"><?= sehati_h('Satu Hati,') ?></span><span class="satu-ti"><?= sehati_h('Satu TI.') ?></span>
               </h2>
-              <p class="deskripsi-kiri mx-auto mb-0">sehaTI memudahkan mahasiswa TI USU, khususnya angkatan 2026,
-                berbagi
-                pengalaman kuliah, bertanya, dan saling membantu melalui postingan.</p>
+              <p class="deskripsi-kiri mx-auto mb-0"><?= sehati_h('sehaTI memudahkan mahasiswa TI USU, khususnya angkatan 2026, berbagi pengalaman kuliah, bertanya, dan saling membantu melalui postingan.') ?></p>
             </div>
-            <div class="area-postingan mt-4" aria-label="Contoh postingan sehaTI">
+            <div class="area-postingan mt-4" aria-label="<?= sehati_h('Contoh postingan sehaTI') ?>">
               <article class="kartu-postingan kartu-utama">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                  <strong class="nama-post">Contoh postingan</strong><span class="tag-topik">#Diskusi</span>
+                  <strong class="nama-post"><?= sehati_h('Contoh postingan') ?></strong><span class="tag-topik"><?= sehati_h('#Diskusi') ?></span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar d-flex align-items-center justify-content-center">BI</span>
                   <div><strong class="nama-post d-block">Demo A</strong><small class="waktu-post">TI 2026</small></div>
                 </div>
-                <p class="isi-post my-2">Ada yang mau berdiskusi tentang tugas pemrograman web?</p>
-                <div class="aksi-post pt-2">Contoh interaksi</div>
+                <p class="isi-post my-2"><?= sehati_h('Ada yang mau berdiskusi tentang tugas pemrograman web?') ?></p>
+                <div class="aksi-post pt-2"><?= sehati_h('Contoh interaksi') ?></div>
               </article>
               <article class="kartu-postingan kartu-kedua">
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar avatar-biru d-flex align-items-center justify-content-center">ZE</span>
                   <div><strong class="nama-post d-block">Demo B</strong><small class="waktu-post">TI 2026</small></div>
                 </div>
-                <p class="isi-post my-2">Besok ada yang mau belajar Daspro bareng?</p>
-                <span class="tag-topik">#RuangBelajar</span>
+                <p class="isi-post my-2"><?= sehati_h('Besok ada yang mau belajar Daspro bareng?') ?></p>
+                <span class="tag-topik"><?= sehati_h('#RuangBelajar') ?></span>
               </article>
               <article class="kartu-postingan kartu-balasan">
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar avatar-hijau d-flex align-items-center justify-content-center">FA</span>
-                  <div><strong class="nama-post d-block">Demo C membalas</strong><small class="waktu-post">Contoh balasan</small></div>
+                  <div><strong class="nama-post d-block"><?= sehati_h('Demo C membalas') ?></strong><small class="waktu-post"><?= sehati_h('Contoh balasan') ?></small></div>
                 </div>
-                <p class="isi-post mt-2 mb-0">Boleh! Kita bisa belajar bersama dan saling membantu.</p>
+                <p class="isi-post mt-2 mb-0"><?= sehati_h('Boleh! Kita bisa belajar bersama dan saling membantu.') ?></p>
               </article>
             </div>
           </div>
         </div>
-        <p class="catatan-kiri mb-0">Ruang komunikasi mahasiswa Teknologi Informasi · Universitas Sumatera Utara</p>
+        <p class="catatan-kiri mb-0"><?= sehati_h('Ruang komunikasi mahasiswa Teknologi Informasi · Universitas Sumatera Utara') ?></p>
       </section>
       <!-- Formulir memuat isian, umpan balik validasi, dan tombol pengiriman. -->
       <section
         class="col-12 col-lg-5 panel-kanan d-flex flex-column align-items-center justify-content-center px-3 px-sm-4 py-4 py-lg-5">
         <div class="w-100 d-lg-none text-center mb-3">
-          <img src="../assets/gambar/brand_sehaTI.png" alt="Logo sehaTI" class="logo-mobile">
+          <img src="../assets/gambar/brand_sehaTI.png" alt="<?= sehati_h('Logo sehaTI') ?>" class="logo-mobile">
         </div>
         <div class="form-shell w-100 mx-auto p-3 p-sm-4 p-lg-0">
           <a href="../akun/login.php" class="btn-kembali d-inline-flex align-items-center mb-3"
-            aria-label="Kembali ke halaman masuk">
+            aria-label="<?= sehati_h('Kembali ke halaman masuk') ?>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5" />
@@ -193,47 +192,45 @@ function aman(string $nilai): string
             </svg>
           </a>
           <header class="text-center mb-4">
-            <h1 class="judul-form mb-2">Bantuan Akun <span class="nama-sehati">seha<span
+            <h1 class="judul-form mb-2"><?= sehati_h('Bantuan Akun') ?> <span class="nama-sehati">seha<span
                   class="warna-emas">TI</span></span></h1>
-            <p class="subjudul-form mb-0">Lupa kata sandi? Kirim laporan agar tim admin bisa menghubungimu melalui
-              WhatsApp.</p>
+            <p class="subjudul-form mb-0"><?= sehati_h('Lupa kata sandi? Kirim laporan agar tim admin bisa menghubungimu melalui WhatsApp.') ?></p>
           </header>
           <?php if ($pesan !== ''): ?>
-            <div class="alert alert-<?= $jenisPesan ?> small" role="alert"><?= aman($pesan) ?></div>
+            <div class="alert alert-<?= $jenisPesan ?> small" role="alert"><?= aman(sehati_t($pesan)) ?></div>
           <?php endif; ?>
           <form method="post" data-auth-form="bantuan">
             <input type="hidden" name="csrf_token" value="<?= aman($_SESSION['csrf_bantuan']) ?>">
             <div class="mb-3">
-              <label for="nim" class="form-label">Nomor Induk Mahasiswa (NIM)</label>
-              <input type="text" class="form-control" id="nim" name="nim" placeholder="Masukkan NIM" maxlength="9"
+              <label for="nim" class="form-label"><?= sehati_h('Nomor Induk Mahasiswa (NIM)') ?></label>
+              <input type="text" class="form-control" id="nim" name="nim" placeholder="<?= sehati_h('Masukkan NIM') ?>" maxlength="9"
                 inputmode="numeric" pattern="[0-9]{9}" autocomplete="username" aria-describedby="pesan-nim"
                 value="<?= aman($nim) ?>" required data-validasi>
               <div class="invalid-feedback" id="pesan-nim" aria-live="polite"></div>
             </div>
             <div class="mb-3">
-              <label for="nomor_wa" class="form-label">Nomor WhatsApp aktif</label>
-              <input type="tel" class="form-control" id="nomor_wa" name="nomor_wa" placeholder="Contoh format: 08XXXXXXXXXX"
+              <label for="nomor_wa" class="form-label"><?= sehati_h('Nomor WhatsApp aktif') ?></label>
+              <input type="tel" class="form-control" id="nomor_wa" name="nomor_wa" placeholder="<?= sehati_h('Contoh format: 08XXXXXXXXXX') ?>"
                 maxlength="20" autocomplete="tel" inputmode="tel" aria-describedby="pesan-nomor_wa"
                 value="<?= aman($nomorWa) ?>" required data-validasi>
               <div class="invalid-feedback" id="pesan-nomor_wa" aria-live="polite"></div>
             </div>
             <div class="mb-3">
-              <label class="form-label">Jenis kendala</label>
+              <label class="form-label"><?= sehati_h('Jenis kendala') ?></label>
               <div class="kendala-tetap d-flex align-items-center justify-content-between px-3 py-2 gap-2">
-                <span class="fw-semibold">Lupa kata sandi</span>
+                <span class="fw-semibold"><?= sehati_h('Lupa kata sandi') ?></span>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-masuk w-100 mt-2">Kirim Laporan</button>
+            <button type="submit" class="btn btn-primary btn-masuk w-100 mt-2"><?= sehati_h('Kirim Laporan') ?></button>
           </form>
-          <p class="teks-bantuan text-center mt-3 mb-0">Jangan kirim kata sandi atau OTP. Admin akan memverifikasi
-            identitasmu terlebih dahulu.</p>
+          <p class="teks-bantuan text-center mt-3 mb-0"><?= sehati_h('Jangan kirim kata sandi atau OTP. Admin akan memverifikasi identitasmu terlebih dahulu.') ?></p>
           <p class="teks-bantuan text-center border-top mt-4 pt-3 mb-0"><a href="../akun/login.php"
-              class="fw-semibold text-decoration-none">Kembali ke halaman masuk</a></p>
+              class="fw-semibold text-decoration-none"><?= sehati_h('Kembali ke halaman masuk') ?></a></p>
         </div>
       </section>
     </div>
   </main>
-  <script src="../assets/js/akun/lupa-kata-sandi.js"></script>
+  <script src="../assets/js/akun/lupa-kata-sandi.js?v=bahasa1"></script>
 </body>
 
 </html>

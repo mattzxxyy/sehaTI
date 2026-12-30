@@ -71,13 +71,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Layanan administrasi sehaTI untuk mahasiswa Teknologi Informasi USU.">
-  <title>Masuk Admin | sehaTI</title>
+  <title><?= sehati_h('Masuk Admin | sehaTI') ?></title>
   <link rel="icon" type="image/png" sizes="any" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="../assets/css/admin/login-admin.css">
@@ -91,7 +92,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
       <!-- Panel pengenalan admin menggunakan identitas visual yang konsisten dengan halaman mahasiswa. -->
       <section
         class="col-lg-7 d-none d-lg-flex flex-column justify-content-between panel-kiri px-4 px-xl-5 py-3 py-xl-4"
-        aria-label="Pengenalan sehaTI">
+        aria-label="<?= sehati_h('Pengenalan sehaTI') ?>">
         <header class="d-flex align-items-center gap-2">
           <img src="../assets/gambar/brand_sehaTI.png" alt="" class="logo-simbol">
           <img src="../assets/gambar/tulisan_sehaTI.png" alt="sehaTI" class="logo-tulisan">
@@ -100,58 +101,54 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
           <div class="konten-kiri-naik">
             <div class="text-center mb-3">
               <h2 class="judul-kiri d-flex flex-wrap justify-content-center column-gap-2 mb-2">
-                <span>Satu Rasa,</span><span class="satu-hati">Satu Hati,</span><span class="satu-ti">Satu TI.</span>
+                <span><?= sehati_h('Satu Rasa,') ?></span><span class="satu-hati"><?= sehati_h('Satu Hati,') ?></span><span class="satu-ti"><?= sehati_h('Satu TI.') ?></span>
               </h2>
-              <p class="deskripsi-kiri mx-auto mb-0">sehaTI memudahkan mahasiswa TI USU, khususnya angkatan 2026,
-                berbagi pengalaman kuliah, bertanya, dan saling membantu melalui postingan.</p>
+              <p class="deskripsi-kiri mx-auto mb-0"><?= sehati_h('sehaTI memudahkan mahasiswa TI USU, khususnya angkatan 2026, berbagi pengalaman kuliah, bertanya, dan saling membantu melalui postingan.') ?></p>
             </div>
-            <div class="area-postingan mt-4" aria-label="Contoh fitur dashboard admin">
+            <div class="area-postingan mt-4" aria-label="<?= sehati_h('Contoh fitur dashboard admin') ?>">
               <article class="kartu-postingan kartu-utama">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                  <strong class="nama-post">Pendaftaran Mahasiswa</strong><span class="tag-topik">#Verifikasi</span>
+                  <strong class="nama-post"><?= sehati_h('Pendaftaran Mahasiswa') ?></strong><span class="tag-topik"><?= sehati_h('#Verifikasi') ?></span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar d-flex align-items-center justify-content-center">PM</span>
-                  <div><strong class="nama-post d-block">Kelola mahasiswa</strong><small class="waktu-post">Akun TI
-                      2026</small></div>
+                  <div><strong class="nama-post d-block"><?= sehati_h('Kelola mahasiswa') ?></strong><small class="waktu-post"><?= sehati_h('Akun TI 2026') ?></small></div>
                 </div>
-                <p class="isi-post my-2">Tinjau pendaftaran baru, setujui akun, dan kelola data mahasiswa aktif.</p>
-                <div class="aksi-post pt-2">Pendaftaran · Mahasiswa</div>
+                <p class="isi-post my-2"><?= sehati_h('Tinjau pendaftaran baru, setujui akun, dan kelola data mahasiswa aktif.') ?></p>
+                <div class="aksi-post pt-2"><?= sehati_h('Pendaftaran · Mahasiswa') ?></div>
               </article>
               <article class="kartu-postingan kartu-kedua">
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar avatar-biru d-flex align-items-center justify-content-center">BA</span>
-                  <div><strong class="nama-post d-block">Bantuan Akun</strong><small class="waktu-post">Laporan
-                      mahasiswa</small></div>
+                  <div><strong class="nama-post d-block"><?= sehati_h('Bantuan Akun') ?></strong><small class="waktu-post"><?= sehati_h('Laporan mahasiswa') ?></small></div>
                 </div>
-                <p class="isi-post my-2">Tinjau permintaan bantuan kata sandi.</p>
-                <span class="tag-topik">#Bantuan</span>
+                <p class="isi-post my-2"><?= sehati_h('Tinjau permintaan bantuan kata sandi.') ?></p>
+                <span class="tag-topik"><?= sehati_h('#Bantuan') ?></span>
               </article>
               <article class="kartu-postingan kartu-balasan">
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar avatar-hijau d-flex align-items-center justify-content-center">MK</span>
-                  <div><strong class="nama-post d-block">Moderasi Konten</strong><small class="waktu-post">Pengelolaan
-                      sehaTI</small></div>
+                  <div><strong class="nama-post d-block"><?= sehati_h('Moderasi Konten') ?></strong><small class="waktu-post"><?= sehati_h('Pengelolaan sehaTI') ?></small></div>
                 </div>
-                <p class="isi-post mt-2 mb-0">Tinjau laporan konten, pengumuman, serta saran dan masukan mahasiswa.</p>
+                <p class="isi-post mt-2 mb-0"><?= sehati_h('Tinjau laporan konten, pengumuman, serta saran dan masukan mahasiswa.') ?></p>
               </article>
             </div>
           </div>
         </div>
-        <p class="catatan-kiri mb-0">Ruang Khusus Admin Baik Hati Dari Kom A · Universitas Sumatera Utara</p>
+        <p class="catatan-kiri mb-0"><?= sehati_h('Ruang Khusus Admin Baik Hati Dari Kom A · Universitas Sumatera Utara') ?></p>
       </section>
 
       <!-- Formulir admin menyediakan nama pengguna, kata sandi, dan umpan balik autentikasi. -->
       <section
         class="col-12 col-lg-5 panel-kanan d-flex flex-column align-items-center justify-content-center px-3 px-sm-4 py-4 py-lg-5">
         <div class="w-100 d-lg-none text-center mb-3">
-          <img src="../assets/gambar/brand_sehaTI.png" alt="Logo sehaTI" class="logo-mobile">
+          <img src="../assets/gambar/brand_sehaTI.png" alt="<?= sehati_h('Logo sehaTI') ?>" class="logo-mobile">
         </div>
         <div class="form-shell w-100 mx-auto p-3 p-sm-4 p-lg-0">
           <header class="text-center mb-4">
-            <h1 class="judul-form mb-2">Login Admin <span class="nama-sehati">seha<span
+            <h1 class="judul-form mb-2"><?= sehati_h('Login Admin') ?> <span class="nama-sehati">seha<span
                   class="warna-emas">TI</span></span></h1>
-            <p class="subjudul-form mb-0">Masuk untuk mengelola layanan dan aktivitas sehaTI.</p>
+            <p class="subjudul-form mb-0"><?= sehati_h('Masuk untuk mengelola layanan dan aktivitas sehaTI.') ?></p>
           </header>
           <?php if ($pesan !== ''): ?>
             <div class="alert alert-danger small" role="alert">
@@ -162,20 +159,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             <input type="hidden" name="csrf_token"
               value="<?= htmlspecialchars($_SESSION['csrf_admin_login'], ENT_QUOTES, 'UTF-8') ?>">
             <div class="mb-3">
-              <label for="username" class="form-label">Nama pengguna</label>
+              <label for="username" class="form-label"><?= sehati_h('Nama pengguna') ?></label>
               <input type="text" class="form-control" id="username" name="username"
-                placeholder="Masukkan nama pengguna admin" autocomplete="username" aria-describedby="pesan-username"
+                placeholder="<?= sehati_h('Masukkan nama pengguna admin') ?>" autocomplete="username" aria-describedby="pesan-username"
                 required data-validasi>
               <div class="invalid-feedback" id="pesan-username" aria-live="polite"></div>
             </div>
             <div class="mb-3">
-              <label for="password" class="form-label">Kata sandi</label>
+              <label for="password" class="form-label"><?= sehati_h('Kata sandi') ?></label>
               <div class="sandi-wrap">
                 <input type="password" class="form-control" id="password" name="password"
-                  placeholder="Masukkan kata sandi" autocomplete="current-password" aria-describedby="pesan-password"
+                  placeholder="<?= sehati_h('Masukkan kata sandi') ?>" autocomplete="current-password" aria-describedby="pesan-password"
                   required data-validasi>
                 <button type="button" class="lihat-sandi d-flex align-items-center justify-content-center"
-                  data-toggle-password="password" data-label="kata sandi" aria-label="Tampilkan kata sandi"
+                  data-toggle-password="password" data-label="<?= sehati_h('kata sandi') ?>" aria-label="<?= sehati_h('Tampilkan kata sandi') ?>"
                   aria-pressed="false">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -187,18 +184,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
               </div>
               <div class="invalid-feedback" id="pesan-password" aria-live="polite"></div>
             </div>
-            <button type="submit" class="btn btn-primary btn-masuk w-100 mt-2">Masuk</button>
+            <button type="submit" class="btn btn-primary btn-masuk w-100 mt-2"><?= sehati_h('Masuk') ?></button>
           </form>
           <div class="text-center border-top mt-4 pt-3">
-            <p class="teks-bantuan mb-0">Akses khusus pengelola sehaTI</p>
-            <p class="teks-bantuan mt-3 mb-0">Teknologi Informasi · Universitas Sumatera Utara</p>
+            <p class="teks-bantuan mb-0"><?= sehati_h('Akses khusus pengelola sehaTI') ?></p>
+            <p class="teks-bantuan mt-3 mb-0"><?= sehati_h('Teknologi Informasi · Universitas Sumatera Utara') ?></p>
           </div>
         </div>
       </section>
 
     </div>
   </main>
-  <script src="../assets/js/admin/login-admin.js"></script>
+  <script src="../assets/js/admin/login-admin.js?v=bahasa1"></script>
 </body>
 
 </html>

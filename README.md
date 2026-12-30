@@ -74,3 +74,9 @@ I worked on the backend as part of the group. The project gave me practical expe
 
 This is an educational group project, not a production service. It is shared as a portfolio copy with permission from the group; the original submission and its history are kept separate. No original database records or local credentials are included. The application includes password hashing, prepared statements, CSRF checks and basic request limits; it has not undergone a comprehensive security audit. The public-code edition is intended for local demonstrations with fictional data.
 
+
+### Interface language
+
+The default interface is Indonesian (Bahasa Indonesia). In **Pengaturan / Settings**, choose **Bahasa Indonesia** or **English**, then select **Simpan bahasa / Save language**. The page reloads and the browser remembers the selection for subsequent sehaTI pages. Administrators can use the same setting in their own Settings page. No database migration is required. Posts, messages, names and other user-created content keep their original language. Older or uncommon system text may retain its original Indonesian wording.
+
+To smoke-test the locale helpers without connecting to MySQL, run `php tests/language.php` from the repository root.

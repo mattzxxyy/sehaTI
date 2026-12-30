@@ -50,14 +50,14 @@
       const lanjut = tautan.dataset.mode === "utas";
       const id = tautan.dataset.item;
       editor.querySelector("h2").textContent = lanjut
-        ? "Lanjutkan Utas"
-        : "Ubah postingan";
+        ? window.sehatiT("Lanjutkan Utas")
+        : window.sehatiT("Ubah postingan");
       editor.querySelector('[for="isiEditor"]').textContent = lanjut
-        ? "Tulis lanjutan utas"
-        : "Isi postingan";
+        ? window.sehatiT("Tulis lanjutan utas")
+        : window.sehatiT("Isi postingan");
       editor.querySelector('[type="submit"]').textContent = lanjut
-        ? "Terbitkan Lanjutan"
-        : "Simpan Perubahan";
+        ? window.sehatiT("Terbitkan Lanjutan")
+        : window.sehatiT("Simpan Perubahan");
       editor.querySelector('[role="alert"]')?.remove();
       bidang.namedItem("aksi").value = lanjut
         ? "lanjutkan_utas"
@@ -131,7 +131,7 @@
     const hitung = document.getElementById("batasPostingan");
     const perbaruiHitung = () => {
       hitung.textContent =
-        isiPostingan.value.length.toLocaleString("id-ID") + " / 1.000 karakter";
+        isiPostingan.value.length.toLocaleString("id-ID") + window.sehatiT(" / 1.000 karakter");
     };
     isiPostingan.addEventListener("input", perbaruiHitung);
     perbaruiHitung();

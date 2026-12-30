@@ -8,12 +8,13 @@ $metaAdmin = ADMIN_MENU[$halamanAdmin];
 $adminCss = __DIR__ . '/../assets/css/admin/dasbor-admin.css';
 $adminCssVersi = is_file($adminCss) ? substr(hash_file('sha256', $adminCss), 0, 12) : 'final2'; ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title><?= e($judulAdminKhusus ?? $metaAdmin[2]) ?> | Admin sehaTI</title>
+    <title><?= e(sehati_t($judulAdminKhusus ?? $metaAdmin[2])) ?> | Admin sehaTI</title>
     <link rel="icon" href="../assets/gambar/brand_sehaTI.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
@@ -32,11 +33,11 @@ $adminCssVersi = is_file($adminCss) ? substr(hash_file('sha256', $adminCss), 0, 
         <main id="konten" class="konten konten-kolom">
             <div class="badan-konten">
                 <header class="kepala-admin">
-                    <h1><?= e($judulAdminKhusus ?? $metaAdmin[2]) ?></h1>
-                    <p><?= e($deskripsiAdminKhusus ?? $metaAdmin[3]) ?></p>
+                    <h1><?= e(sehati_t($judulAdminKhusus ?? $metaAdmin[2])) ?></h1>
+                    <p><?= e(sehati_t($deskripsiAdminKhusus ?? $metaAdmin[3])) ?></p>
                 </header>
                 <?php if ($pesanAdmin !== ''): ?>
-                    <div class="alert alert-info" role="status"><?= e($pesanAdmin) ?></div><?php endif; ?>
+                    <div class="alert alert-info" role="status"><?= e(sehati_t($pesanAdmin)) ?></div><?php endif; ?>
                 <?php
                 // Tampilan fitur dipilih dari rute panel atau tampilan khusus yang ditetapkan pengendali.
                 require __DIR__ . '/../admin/tampilan/' . ($tampilanAdminKhusus ?? $halamanAdmin) . '.php'; ?>
@@ -44,7 +45,7 @@ $adminCssVersi = is_file($adminCss) ? substr(hash_file('sha256', $adminCss), 0, 
         </main>
     </div>
     <script src="../assets/js/umum/menu-navigasi.js?v=ui20261124c" defer></script>
-    <script src="../assets/js/admin/dasbor-admin.js?v=final2" defer></script>
+    <script src="../assets/js/admin/dasbor-admin.js?v=bahasa1" defer></script>
 </body>
 
 </html>

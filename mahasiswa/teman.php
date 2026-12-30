@@ -276,8 +276,8 @@ function tombolPertemanan(string $aksi, array $orang, string $urlDaftar): void
   [$label, $gaya, $ikon] = $pilihan[$aksi];
   $nama = (string) $orang['nama'];
   $konfirmasi = match ($aksi) {
-    'hapus' => 'Hapus ' . $nama . ' dari daftar temanmu?',
-    'tolak' => 'Tolak permintaan pertemanan dari ' . $nama . '?',
+    'hapus' => sehati_bahasa() === 'en' ? 'Remove ' . $nama . ' from your friends list?' : 'Hapus ' . $nama . ' dari daftar temanmu?',
+    'tolak' => sehati_bahasa() === 'en' ? 'Reject friend request from ' . $nama . '?' : 'Tolak permintaan pertemanan dari ' . $nama . '?',
     default => '',
   };
   ?>
@@ -291,7 +291,7 @@ function tombolPertemanan(string $aksi, array $orang, string $urlDaftar): void
     <?php endif; ?>
     <button class="<?= $aksi === 'hapus' ? 'tm-action tm-btn-unfriend' : 'tm-tombol tm-' . eTeman($gaya) ?>"
       type="submit">
-      <?= eTeman($label) ?><span class="tm-sr"> · <?= eTeman($nama) ?></span>
+      <?= eTeman(sehati_t($label)) ?><span class="tm-sr"> · <?= eTeman($nama) ?></span>
     </button>
   </form>
   <?php
@@ -308,8 +308,8 @@ function daftarOrang(array $daftar, string $jenis, string $urlDaftar): void
       $nama = (string) $orang['nama'];
       $angkatan = trim((string) ($orang['angkatan'] ?? ''));
       $kom = trim((string) ($orang['kom'] ?? ''));
-      $keterangan = array_filter([$angkatan === '' ? '' : 'Angkatan ' . $angkatan, $kom]);
-      $meta = $keterangan ? implode(' · ', $keterangan) : 'Teknologi Informasi';
+      $keterangan = array_filter([$angkatan === '' ? '' : sehati_t('Angkatan') . ' ' . $angkatan, $kom]);
+      $meta = $keterangan ? implode(' · ', $keterangan) : sehati_t('Teknologi Informasi');
       $minat = trim((string) ($orang['minat'] ?? ''));
       $bio = trim((string) ($orang['bio'] ?? ''));
       $adaDetail = $minat !== '' || $bio !== '';
@@ -327,7 +327,7 @@ function daftarOrang(array $daftar, string $jenis, string $urlDaftar): void
                 <?php if ($bio !== ''): ?>
                   <p><?= eTeman($bio) ?></p><?php endif; ?>
                 <?php if ($minat !== ''): ?>
-                  <p><strong>Minat</strong> · <?= eTeman($minat) ?></p><?php endif; ?>
+                  <p><strong><?= sehati_h('Minat') ?></strong> · <?= eTeman($minat) ?></p><?php endif; ?>
               </div>
             </details>
           <?php else: ?>
@@ -338,8 +338,8 @@ function daftarOrang(array $daftar, string $jenis, string $urlDaftar): void
         <div class="tm-aksi<?= $jenis === 'diterima' ? ' tm-aksi-berteman' : '' ?>">
           <?php if ($jenis === 'diterima'): ?>
             <a class="tm-action tm-btn-message" href="pesan.php?teman=<?= $id ?>#panel-chat"
-              aria-label="Kirim pesan kepada <?= eTeman($nama) ?>">
-              <span>Pesan</span>
+              aria-label="<?= sehati_h('Kirim pesan kepada') ?> <?= eTeman($nama) ?>">
+              <span><?= sehati_h('Pesan') ?></span>
             </a>
             <?php tombolPertemanan('hapus', $orang, $urlDaftar); ?>
           <?php elseif ($jenis === 'masuk'): ?>
@@ -358,12 +358,13 @@ function daftarOrang(array $daftar, string $jenis, string $urlDaftar): void
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teman | sehaTI</title>
+  <title><?= sehati_h('Teman | sehaTI') ?></title>
   <link rel="icon" type="image/png" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
   <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
@@ -380,49 +381,49 @@ function daftarOrang(array $daftar, string $jenis, string $urlDaftar): void
     <main id="konten" class="konten-kolom" tabindex="-1">
       <div class="isi-halaman">
         <header>
-          <h1>Teman</h1>
+          <h1><?= sehati_h('Teman') ?></h1>
         </header>
-        <nav class="tm-nav" aria-label="Daftar pertemanan">
+        <nav class="tm-nav" aria-label="<?= sehati_h('Daftar pertemanan') ?>">
           <?php foreach (['daftar' => 'Teman saya', 'permintaan' => 'Permintaan', 'temukan' => 'Cari teman'] as $kode => $label): ?>
             <a href="teman.php?bagian=<?= $kode ?>" <?= $bagian === $kode ? 'aria-current="page"' : '' ?>>
-              <?= $label ?>
+              <?= sehati_h($label) ?>
               <?php if ($kode === 'permintaan' && $permintaanMasuk): ?>
-                <span class="tm-jumlah"><?= count($permintaanMasuk) ?><span class="tm-sr"> permintaan masuk</span></span>
+                <span class="tm-jumlah"><?= count($permintaanMasuk) ?><span class="tm-sr"> <?= sehati_h('permintaan masuk') ?></span></span>
               <?php endif; ?>
             </a>
           <?php endforeach; ?>
         </nav>
         <?php if (is_array($pesanTeman)): ?>
           <p class="tm-umpan <?= ($pesanTeman['jenis'] ?? '') === 'success' ? '' : 'peringatan' ?>" role="status">
-            <?= eTeman((string) ($pesanTeman['isi'] ?? '')) ?>
+            <?= eTeman(sehati_t((string) ($pesanTeman['isi'] ?? ''))) ?>
           </p>
         <?php endif; ?>
         <?php if ($pesanError !== ''): ?>
-          <p class="tm-umpan peringatan" role="alert"><?= eTeman($pesanError) ?></p>
+          <p class="tm-umpan peringatan" role="alert"><?= eTeman(sehati_t($pesanError)) ?></p>
         <?php endif; ?>
 
         <?php if ($bagian === 'daftar'): ?>
           <section class="tm-bagian" aria-labelledby="judul-daftar-teman">
-            <h2 id="judul-daftar-teman">Daftar teman</h2>
+            <h2 id="judul-daftar-teman"><?= sehati_h('Daftar teman') ?></h2>
             <?php if ($daftarTeman): ?>
               <?php daftarOrang($daftarTeman, 'diterima', $urlDaftar); ?>
             <?php elseif (!$gagalMuat): ?>
               <div class="tm-kosong">
-                <p>Belum ada teman di daftarmu.</p>
-                <a class="tm-lanjut" href="teman.php?bagian=temukan">Cari teman</a>
+                <p><?= sehati_h('Belum ada teman di daftarmu.') ?></p>
+                <a class="tm-lanjut" href="teman.php?bagian=temukan"><?= sehati_h('Cari teman') ?></a>
               </div>
             <?php endif; ?>
           </section>
         <?php elseif ($bagian === 'permintaan'): ?>
           <?php foreach (['masuk' => $permintaanMasuk, 'keluar' => $permintaanKeluar] as $jenis => $daftar): ?>
             <section class="tm-bagian" aria-labelledby="judul-<?= $jenis ?>">
-              <h2 id="judul-<?= $jenis ?>"><?= $jenis === 'masuk' ? 'Permintaan masuk' : 'Permintaan terkirim' ?></h2>
+              <h2 id="judul-<?= $jenis ?>"><?= $jenis === 'masuk' ? sehati_t('Permintaan masuk') : sehati_t('Permintaan terkirim') ?></h2>
               <?php if ($daftar): ?>
                 <?php daftarOrang($daftar, $jenis, $urlDaftar); ?>
               <?php elseif (!$gagalMuat): ?>
                 <div class="tm-kosong">
                   <p>
-                    <?= $jenis === 'masuk' ? 'Belum ada permintaan pertemanan yang masuk.' : 'Tidak ada permintaan yang menunggu jawaban.' ?>
+                    <?= $jenis === 'masuk' ? sehati_t('Belum ada permintaan pertemanan yang masuk.') : sehati_t('Tidak ada permintaan yang menunggu jawaban.') ?>
                   </p>
                 </div>
               <?php endif; ?>
@@ -430,24 +431,24 @@ function daftarOrang(array $daftar, string $jenis, string $urlDaftar): void
           <?php endforeach; ?>
         <?php else: ?>
           <section class="tm-bagian" aria-labelledby="judul-cari-teman">
-            <h2 id="judul-cari-teman">Temukan teman baru</h2>
-            <form class="tm-cari" action="teman.php" method="get" role="search" aria-label="Cari teman baru">
+            <h2 id="judul-cari-teman"><?= sehati_h('Temukan teman baru') ?></h2>
+            <form class="tm-cari" action="teman.php" method="get" role="search" aria-label="<?= sehati_h('Cari teman baru') ?>">
               <input type="hidden" name="bagian" value="temukan">
               <label class="tm-kolom">
-                <span class="tm-sr">Nama, NIM, atau KOM</span><?= ikonMenu('cari') ?>
-                <input type="search" autocomplete="off" name="q" maxlength="80" value="<?= eTeman($q) ?>" placeholder="Nama, NIM, atau KOM">
+                <span class="tm-sr"><?= sehati_h('Nama, NIM, atau KOM') ?></span><?= ikonMenu('cari') ?>
+                <input type="search" autocomplete="off" name="q" maxlength="80" value="<?= eTeman($q) ?>" placeholder="<?= sehati_h('Nama, NIM, atau KOM') ?>">
               </label>
-              <button class="tm-tombol tm-utama" type="submit">Cari</button>
+              <button class="tm-tombol tm-utama" type="submit"><?= sehati_h('Cari') ?></button>
             </form>
             <?php if ($calonTeman): ?>
               <?php daftarOrang($calonTeman, 'baru', $urlDaftar); ?>
             <?php elseif (!$gagalMuat): ?>
               <div class="tm-kosong">
                 <?php if ($q !== ''): ?>
-                  <p>Tidak ada calon teman yang cocok dengan “<?= eTeman($q) ?>”.</p>
-                  <a class="tm-lanjut" href="teman.php?bagian=temukan">Hapus pencarian</a>
+                  <p><?= sehati_h('Tidak ada calon teman yang cocok dengan “') ?><?= eTeman($q) ?>”.</p>
+                  <a class="tm-lanjut" href="teman.php?bagian=temukan"><?= sehati_h('Hapus pencarian') ?></a>
                 <?php else: ?>
-                  <p>Belum ada mahasiswa lain yang bisa ditambahkan.</p>
+                  <p><?= sehati_h('Belum ada mahasiswa lain yang bisa ditambahkan.') ?></p>
                 <?php endif; ?>
               </div>
             <?php endif; ?>

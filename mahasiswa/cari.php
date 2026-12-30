@@ -142,12 +142,13 @@ if ($adaPencarian && $kataKunci !== '') {
 ?>
 
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sehaTI | Cari</title>
+  <title><?= sehati_h('sehaTI | Cari') ?></title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1" />
   <link rel="icon" type="image/png" sizes="any" href="../assets/gambar/brand_sehaTI.png?v=2">
@@ -167,56 +168,56 @@ if ($adaPencarian && $kataKunci !== '') {
       <div class="isi-halaman">
         <header class="kepala-cari">
           <div>
-            <h1>Cari</h1>
-            <p>Temukan postingan, mahasiswa, dan pengumuman di sehaTI.</p>
+            <h1><?= sehati_h('Cari') ?></h1>
+            <p><?= sehati_h('Temukan postingan, mahasiswa, dan pengumuman di sehaTI.') ?></p>
           </div>
         </header>
 
-        <form class="form-hasil-cari" action="cari.php" method="get" role="search" aria-label="Cari dan saring hasil">
+        <form class="form-hasil-cari" action="cari.php" method="get" role="search" aria-label="<?= sehati_h('Cari dan saring hasil') ?>">
           <div>
-            <label for="kata-kunci">Kata kunci</label>
+            <label for="kata-kunci"><?= sehati_h('Kata kunci') ?></label>
             <input class="form-control" id="kata-kunci" type="search" autocomplete="off" name="q" maxlength="80"
-              placeholder="Contoh: bahasa C" required value="<?= e($kataKunci) ?>" />
+              placeholder="<?= sehati_h('Contoh: bahasa C') ?>" required value="<?= e($kataKunci) ?>" />
           </div>
 
           <div>
-            <label for="jenis-cari">Kategori</label>
+            <label for="jenis-cari"><?= sehati_h('Kategori') ?></label>
             <select class="form-control" id="jenis-cari" name="jenis">
-              <option value="semua" <?= $jenis === 'semua' ? 'selected' : '' ?>>Semua</option>
-              <option value="postingan" <?= $jenis === 'postingan' ? 'selected' : '' ?>>Postingan</option>
-              <option value="teman" <?= $jenis === 'teman' ? 'selected' : '' ?>>Teman</option>
-              <option value="pengumuman" <?= $jenis === 'pengumuman' ? 'selected' : '' ?>>Pengumuman</option>
+              <option value="semua" <?= $jenis === 'semua' ? 'selected' : '' ?>><?= sehati_h('Semua') ?></option>
+              <option value="postingan" <?= $jenis === 'postingan' ? 'selected' : '' ?>><?= sehati_h('Postingan') ?></option>
+              <option value="teman" <?= $jenis === 'teman' ? 'selected' : '' ?>><?= sehati_h('Teman') ?></option>
+              <option value="pengumuman" <?= $jenis === 'pengumuman' ? 'selected' : '' ?>><?= sehati_h('Pengumuman') ?></option>
             </select>
           </div>
 
           <button class="btn-solid theme-primary" type="submit">
-            Cari
+            <?= sehati_h('Cari') ?>
           </button>
         </form>
 
         <p class="ringkasan-cari" id="ringkasan-cari" role="status">
           <?php if ($pesanError !== ''): ?>
-            <?= e($pesanError) ?>
+            <?= e(sehati_t($pesanError)) ?>
           <?php elseif ($kataKunci !== ''): ?>
-            Menampilkan <?= count($hasilCari) ?> hasil untuk “<?= e($kataKunci) ?>”.
+            <?= sehati_h('Menampilkan') ?> <?= count($hasilCari) ?> <?= sehati_h('hasil untuk “') ?><?= e($kataKunci) ?>”.
           <?php else: ?>
-            Masukkan kata kunci atau coba contoh di bawah.
+            <?= sehati_h('Masukkan kata kunci atau coba contoh di bawah.') ?>
           <?php endif; ?>
         </p>
 
         <?php if ($kataKunci === ''): ?>
           <div class="contoh-cari" id="contoh-cari">
-            <a href="cari.php?q=bahasa+C">bahasa C</a>
-            <a href="cari.php?q=KOM+A&amp;jenis=teman">KOM A</a>
-            <a href="cari.php?q=praktikum">praktikum</a>
+            <a href="cari.php?q=bahasa+C"><?= sehati_h('bahasa C') ?></a>
+            <a href="cari.php?q=KOM+A&amp;jenis=teman"><?= sehati_h('KOM A') ?></a>
+            <a href="cari.php?q=praktikum"><?= sehati_h('praktikum') ?></a>
           </div>
         <?php endif; ?>
 
         <?php if ($kataKunci !== '' && $pesanError === '' && !$hasilCari): ?>
-          <p class="text-secondary">Belum ada hasil yang cocok. Coba kata lain atau kategori Semua.</p>
+          <p class="text-secondary"><?= sehati_h('Belum ada hasil yang cocok. Coba kata lain atau kategori Semua.') ?></p>
         <?php endif; ?>
 
-        <ul class="daftar-hasil-cari" id="hasil-cari" aria-label="Hasil pencarian">
+        <ul class="daftar-hasil-cari" id="hasil-cari" aria-label="<?= sehati_h('Hasil pencarian') ?>">
           <?php foreach ($hasilCari as $item): ?>
             <li>
               <?php if ($item['tautan'] !== null): ?>
@@ -228,7 +229,7 @@ if ($adaPencarian && $kataKunci !== '') {
                     <?= sehatiAvatar($item['avatar_id'], $item['avatar_nama'], 'sh-avatar-hasil') ?>
                   <?php else: ?><span
                       class="sh-avatar-hasil sh-ikon-hasil"><?= ikonMenu('pengumuman') ?></span><?php endif; ?>
-                  <div class="sh-hasil-isi"><span class="label-jenis"><?= e($item['jenis']) ?></span>
+                  <div class="sh-hasil-isi"><span class="label-jenis"><?= e(sehati_t($item['jenis'])) ?></span>
                     <strong><?= e($item['judul']) ?></strong>
                     <small><?= e($item['ringkasan']) ?></small>
                   </div>

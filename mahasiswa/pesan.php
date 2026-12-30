@@ -59,7 +59,7 @@ function titikPesan(int $id, string $status): void
 {
   ?>
   <span class="ps-titik" data-teman-status="<?= $id ?>" data-status="<?= ePesan($status) ?>" role="img"
-    aria-label="<?= ePesan($status) ?>" title="<?= ePesan($status) ?>"></span>
+    aria-label="<?= sehati_h($status) ?>" title="<?= sehati_h($status) ?>"></span>
   <?php
 }
 
@@ -331,12 +331,13 @@ function avatarPesan(int $id, string $nama): void
 }
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-  <title>Pesan | sehaTI</title>
+  <title><?= sehati_h('Pesan | sehaTI') ?></title>
   <link rel="icon" type="image/png" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1">
   <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
@@ -350,43 +351,43 @@ function avatarPesan(int $id, string $nama): void
 <body class="aplikasi-mahasiswa halaman-pesan">
   <div class="layout">
     <?php require __DIR__ . '/../config/pintasan-mahasiswa.php'; ?>
-    <main id="konten" class="konten-kolom" tabindex="-1" aria-label="Pesan">
+    <main id="konten" class="konten-kolom" tabindex="-1" aria-label="<?= sehati_h('Pesan') ?>">
       <?php if ($flashPesan && ($flashPesan['jenis'] !== 'success' || $flashPesan['isi'] !== 'Pesan berhasil dikirim.')): ?>
         <p class="ps-flash <?= ($flashPesan['jenis'] ?? '') === 'success' ? '' : 'galat' ?>" role="status">
-          <?= ePesan((string) $flashPesan['isi']) ?></p>
+          <?= ePesan(sehati_t((string) $flashPesan['isi'])) ?></p>
       <?php endif; ?>
       <?php if ($pesanKesalahan !== ''): ?>
-        <p class="ps-flash galat" role="alert"><?= ePesan($pesanKesalahan) ?></p>
+        <p class="ps-flash galat" role="alert"><?= ePesan(sehati_t($pesanKesalahan)) ?></p>
       <?php endif; ?>
 
       <div class="ps-ruang<?= $temanAktif ? ' terbuka' : '' ?>">
         <section class="ps-inbox" aria-labelledby="judul-pesan">
-          <h1 id="judul-pesan">Pesan</h1>
+          <h1 id="judul-pesan"><?= sehati_h('Pesan') ?></h1>
           <?php if ($daftarTeman): ?>
             <label class="ps-cari" for="filter-teman">
-              <?= ikonMenu('cari') ?><span class="ps-sr">Cari nama teman</span>
-              <input id="filter-teman" type="search" placeholder="Cari percakapan" autocomplete="off">
+              <?= ikonMenu('cari') ?><span class="ps-sr"><?= sehati_h('Cari nama teman') ?></span>
+              <input id="filter-teman" type="search" placeholder="<?= sehati_h('Cari percakapan') ?>" autocomplete="off">
             </label>
           <?php endif; ?>
 
           <?php if ($aktivitasTersedia): ?>
             <section class="ps-catatan" aria-labelledby="judul-catatan">
               <div class="ps-judul-nota">
-                <h2 id="judul-catatan">Catatan</h2>
+                <h2 id="judul-catatan"><?= sehati_h('Catatan') ?></h2>
                 <a class="ps-tulis-nota" href="<?= ePesan($alamatEditor) ?>" data-buka-catatan aria-haspopup="dialog"
                   aria-controls="editor-catatan">
-                  <?= ikonMenu($catatanSaya === '' ? 'tambah' : 'tulis') ?>   <?= $judulEditor ?>
+                  <?= ikonMenu($catatanSaya === '' ? 'tambah' : 'tulis') ?>   <?= sehati_h($judulEditor) ?>
                 </a>
               </div>
               <div class="ps-pita">
                 <a class="ps-nota" href="<?= ePesan($alamatEditor) ?>" data-buka-catatan aria-haspopup="dialog"
                   aria-controls="editor-catatan">
-                  <span class="ps-isi-nota"><?= ePesan($catatanSaya === '' ? 'Tulis catatan…' : $catatanSaya) ?></span>
+                  <span class="ps-isi-nota"><?= ePesan($catatanSaya === '' ? sehati_t('Tulis catatan…') : $catatanSaya) ?></span>
                   <span class="ps-potret">
                     <?php avatarPesan($idSaya, (string) $akun['nama']); ?>
                     <span class="ps-plus"><?= ikonMenu($catatanSaya === '' ? 'tambah' : 'tulis') ?></span>
                   </span>
-                  <small>Kamu</small>
+                  <small><?= sehati_h('Kamu') ?></small>
                 </a>
                 <?php foreach ($daftarTeman as $teman): ?>
                   <?php $catatan = (string) ($catatanTeman[$teman['id']]['catatan'] ?? ''); ?>
@@ -404,15 +405,15 @@ function avatarPesan(int $id, string $nama): void
               </div>
             </section>
           <?php else: ?>
-            <p class="ps-sekunder">Catatan teman belum dapat dimuat. Coba lagi nanti.</p>
+            <p class="ps-sekunder"><?= sehati_h('Catatan teman belum dapat dimuat. Coba lagi nanti.') ?></p>
           <?php endif; ?>
 
           <div class="ps-daftar">
-            <h2>Percakapan</h2>
+            <h2><?= sehati_h('Percakapan') ?></h2>
             <?php if (!$daftarTeman && $pesanKesalahan === ''): ?>
-              <p class="ps-sekunder">Belum ada teman yang bisa kamu hubungi. <a href="teman.php">Cari teman</a></p>
+              <p class="ps-sekunder"><?= sehati_h('Belum ada teman yang bisa kamu hubungi.') ?> <a href="teman.php"><?= sehati_h('Cari teman') ?></a></p>
             <?php endif; ?>
-            <p class="ps-sekunder" id="teman-kosong" hidden>Tidak ada teman yang cocok.</p>
+            <p class="ps-sekunder" id="teman-kosong" hidden><?= sehati_h('Tidak ada teman yang cocok.') ?></p>
             <?php foreach ($daftarTeman as $teman): ?>
               <?php
               $id = (int) $teman['id'];
@@ -444,8 +445,8 @@ function avatarPesan(int $id, string $nama): void
                   <span class="ps-baris">
                     <small class="pratinjau-pesan"><?= ePesan((string) $pratinjau) ?></small>
                     <?php if ($belum): ?><span class="ps-jumlah"
-                        aria-label="<?= $belum ?> pesan belum dibaca"><?= $belum > 99 ? '99+' : $belum ?><span
-                          class="ps-sr"> pesan belum dibaca</span></span><?php endif; ?>
+                        aria-label="<?= $belum ?> <?= sehati_h('pesan belum dibaca') ?>"><?= $belum > 99 ? '99+' : $belum ?><span
+                          class="ps-sr"> <?= sehati_h('pesan belum dibaca') ?></span></span><?php endif; ?>
                   </span>
                 </span>
               </a>
@@ -458,7 +459,7 @@ function avatarPesan(int $id, string $nama): void
           <?php if ($temanAktif): ?>
             <header class="ps-kepala">
               <a class="ps-kembali" href="pesan.php"
-                aria-label="Kembali ke daftar percakapan"><?= ikonMenu('panah') ?></a>
+                aria-label="<?= sehati_h('Kembali ke daftar percakapan') ?>"><?= ikonMenu('panah') ?></a>
               <?php $idAktif = (int) $temanAktif['id']; ?>
               <span class="ps-potret">
                 <?php avatarPesan($idAktif, (string) $temanAktif['nama']); ?>
@@ -467,23 +468,23 @@ function avatarPesan(int $id, string $nama): void
               </span>
               <div class="ps-identitas">
                 <h2 id="nama-teman-pesan"><?= ePesan((string) $temanAktif['nama']) ?></h2>
-                <small class="ps-angkatan"><span id="kehadiran" class="sh-status" aria-live="polite"><?= $aktivitasTersedia ? statusPesan($catatanTeman[$idAktif]['jeda'] ?? null) : '' ?></span>Angkatan
+                <small class="ps-angkatan"><span id="kehadiran" class="sh-status" aria-live="polite"><?= sehati_h($aktivitasTersedia ? statusPesan($catatanTeman[$idAktif]['jeda'] ?? null) : '') ?></span><?= sehati_h('Angkatan') ?>
                   <?= ePesan((string) $temanAktif['angkatan']) ?> · <?= ePesan((string) $temanAktif['kom']) ?></small>
               </div>
               <details class="ps-info">
-                <summary aria-label="Informasi teman" title="Informasi teman"><?= ikonMenu('info') ?></summary>
+                <summary aria-label="<?= sehati_h('Informasi teman') ?>" title="<?= sehati_h('Informasi teman') ?>"><?= ikonMenu('info') ?></summary>
                 <div><strong><?= ePesan((string) $temanAktif['nama']) ?></strong>
-                  <p><?= ePesan((string) (($temanAktif['bio'] ?? '') ?: 'Belum ada bio.')) ?></p>
-                  <?php if (!empty($temanAktif['minat'])): ?><small>Minat ·
+                  <p><?= ePesan((string) (($temanAktif['bio'] ?? '') ?: sehati_t('Belum ada bio.'))) ?></p>
+                  <?php if (!empty($temanAktif['minat'])): ?><small><?= sehati_h('Minat ·') ?>
                       <?= ePesan((string) $temanAktif['minat']) ?></small><?php endif; ?>
                 </div>
               </details>
             </header>
 
             <!-- Riwayat awal menggunakan struktur gelembung yang sama dengan riwayat hasil sinkronisasi. -->
-            <div class="ps-riwayat" id="riwayat-pesan" tabindex="0" role="log" aria-label="Riwayat pesan">
+            <div class="ps-riwayat" id="riwayat-pesan" tabindex="0" role="log" aria-label="<?= sehati_h('Riwayat pesan') ?>">
               <?php if (!$pesanPercakapan): ?>
-                <p class="pesan-kosong">Belum ada pesan. Mulai percakapan dengan temanmu.</p>
+                <p class="pesan-kosong"><?= sehati_h('Belum ada pesan. Mulai percakapan dengan temanmu.') ?></p>
               <?php endif; ?>
               <?php $hariTerakhir = ''; ?>
               <?php foreach ($pesanPercakapan as $item): ?>
@@ -507,21 +508,21 @@ function avatarPesan(int $id, string $nama): void
             </div>
 
             <form class="form-pesan" method="post" action="pesan.php?teman=<?= (int) $temanAktif['id'] ?>"
-              aria-label="Tulis pesan">
+              aria-label="<?= sehati_h('Tulis pesan') ?>">
               <input type="hidden" name="csrf_token" value="<?= ePesan($_SESSION['csrf_pesan']) ?>">
               <input type="hidden" name="teman_id" value="<?= (int) $temanAktif['id'] ?>">
-              <input id="isi-pesan" name="isi" type="text" maxlength="500" required autocomplete="off" value="<?= ePesan((int) ($flashPesan['tujuan'] ?? 0) === (int) $temanAktif['id'] ? (string) ($flashPesan['draf'] ?? '') : '') ?>" placeholder="Tulis pesan..."
-                aria-label="Isi pesan">
-              <button class="ps-kirim" type="submit" name="aksi" value="kirim" aria-label="Kirim pesan"
-                title="Kirim pesan"><?= ikonMenu('kirim') ?></button>
-              <button class="ps-suka" type="submit" name="aksi" value="suka" formnovalidate aria-label="Kirim reaksi suka"
-                title="Kirim suka"><span aria-hidden="true">👍</span></button>
+              <input id="isi-pesan" name="isi" type="text" maxlength="500" required autocomplete="off" value="<?= ePesan((int) ($flashPesan['tujuan'] ?? 0) === (int) $temanAktif['id'] ? (string) ($flashPesan['draf'] ?? '') : '') ?>" placeholder="<?= sehati_h('Tulis pesan...') ?>"
+                aria-label="<?= sehati_h('Isi pesan') ?>">
+              <button class="ps-kirim" type="submit" name="aksi" value="kirim" aria-label="<?= sehati_h('Kirim pesan') ?>"
+                title="<?= sehati_h('Kirim pesan') ?>"><?= ikonMenu('kirim') ?></button>
+              <button class="ps-suka" type="submit" name="aksi" value="suka" formnovalidate aria-label="<?= sehati_h('Kirim reaksi suka') ?>"
+                title="<?= sehati_h('Kirim suka') ?>"><span aria-hidden="true">👍</span></button>
             </form>
           <?php else: ?>
             <div class="ps-awal"><?= ikonMenu('pesan') ?>
-              <h2 id="nama-teman-pesan"><?= $daftarTeman ? 'Pilih percakapan' : 'Belum ada percakapan' ?></h2>
+              <h2 id="nama-teman-pesan"><?= $daftarTeman ? sehati_t('Pilih percakapan') : sehati_t('Belum ada percakapan') ?></h2>
               <?php if ($daftarTeman): ?>
-                <p>Pilih nama teman untuk membuka percakapan.</p><?php endif; ?>
+                <p><?= sehati_h('Pilih nama teman untuk membuka percakapan.') ?></p><?php endif; ?>
             </div>
           <?php endif; ?>
         </section>
@@ -530,28 +531,28 @@ function avatarPesan(int $id, string $nama): void
   </div>
   <?php if ($aktivitasTersedia): ?>
     <dialog class="ps-editor" id="editor-catatan" aria-labelledby="judul-editor" <?= $bukaEditor ? 'open' : '' ?>>
-      <h2 id="judul-editor"><?= $judulEditor ?></h2>
+      <h2 id="judul-editor"><?= sehati_h($judulEditor) ?></h2>
       <form method="post" action="pesan.php">
         <input type="hidden" name="aksi" value="catatan">
         <input type="hidden" name="csrf_token" value="<?= ePesan($_SESSION['csrf_pesan']) ?>">
         <input type="hidden" name="teman_id" value="<?= (int) ($temanAktif['id'] ?? 0) ?>">
-        <label for="catatanku">Catatanmu</label>
+        <label for="catatanku"><?= sehati_h('Catatanmu') ?></label>
         <input type="text" id="catatanku" name="catatan" value="<?= ePesan($catatanSaya) ?>"
-          placeholder="Apa yang lagi kamu lakukan?" aria-describedby="batas-catatan" autocomplete="off" autofocus>
+          placeholder="<?= sehati_h('Apa yang lagi kamu lakukan?') ?>" aria-describedby="batas-catatan" autocomplete="off" autofocus>
         <div class="ps-batas">
           <span
-            id="batas-catatan"><?= $catatanSaya === '' ? 'Maksimal 20 karakter.' : 'Kosongkan untuk menghapus catatan.' ?></span>
+            id="batas-catatan"><?= $catatanSaya === '' ? sehati_t('Maksimal 20 karakter.') : sehati_t('Kosongkan untuk menghapus catatan.') ?></span>
           <output for="catatanku" id="jumlah-catatan"><?= (int) preg_match_all('/./us', $catatanSaya) ?>/20</output>
         </div>
         <div class="ps-aksi-nota">
-          <a class="ps-batal" href="<?= ePesan($alamatPesan) ?>">Batal</a>
-          <button class="ps-simpan" type="submit">Simpan</button>
+          <a class="ps-batal" href="<?= ePesan($alamatPesan) ?>"><?= sehati_h('Batal') ?></a>
+          <button class="ps-simpan" type="submit"><?= sehati_h('Simpan') ?></button>
         </div>
       </form>
     </dialog>
   <?php endif; ?>
-  <script src="../assets/js/mahasiswa/pesan.js?v=ui20261124c"></script>
-  <script src="../assets/js/mahasiswa/catatan-pesan.js"></script>
+  <script src="../assets/js/mahasiswa/pesan.js?v=bahasa1"></script>
+  <script src="../assets/js/mahasiswa/catatan-pesan.js?v=bahasa1"></script>
 </body>
 
 </html>

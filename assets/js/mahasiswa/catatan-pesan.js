@@ -11,7 +11,7 @@
     const panjang = Array.from(isi.value).length;
     jumlah.value = panjang + '/20';
     jumlah.classList.toggle('berlebih', panjang > 20);
-    isi.setCustomValidity(panjang > 20 ? 'Catatan maksimal 20 karakter.' : '');
+    isi.setCustomValidity(panjang > 20 ? window.sehatiT('Catatan maksimal 20 karakter.') : '');
   }
   isi.addEventListener('input', hitung);
   let pemicuCatatan;
@@ -72,10 +72,10 @@
         const status = daftar[ikon.dataset.temanStatus] || 'Tidak aktif';
         if (ikon.dataset.status === status) continue;
         ikon.dataset.status = status;
-        ikon.title = status;
-        ikon.setAttribute('aria-label', status);
+        ikon.title = window.sehatiT(status);
+        ikon.setAttribute('aria-label', window.sehatiT(status));
       }
-      if (label) label.textContent = daftar[label.dataset.teksStatus] || 'Tidak aktif';
+      if (label) label.textContent = window.sehatiT(daftar[label.dataset.teksStatus] || 'Tidak aktif');
     } catch {
       // Kegagalan jaringan sementara ditangani pada siklus sinkronisasi berikutnya.
     } finally {

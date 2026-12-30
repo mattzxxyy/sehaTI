@@ -748,17 +748,18 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
 
 
 <!doctype html>
-<html lang="id">
+<html lang="<?= sehati_bahasa() ?>">
 
 <head>
+  <script src="../assets/js/umum/bahasa.js?v=1"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sehaTI | Beranda</title>
+  <title><?= sehati_h('sehaTI | Beranda') ?></title>
   <link rel="icon" type="image/png" sizes="any" href="../assets/gambar/brand_sehaTI.png?v=2">
   <link rel="stylesheet" href="../assets/css/umum/dasar-aplikasi.css?v=final1" />
   <link rel="stylesheet" href="../assets/css/mahasiswa/beranda.css?v=final1" />
   <script src="../assets/js/umum/menu-navigasi.js?v=ui20261124c" defer></script>
-  <script src="../assets/js/mahasiswa/beranda.js?v=final1" defer></script>
+  <script src="../assets/js/mahasiswa/beranda.js?v=bahasa1" defer></script>
   <link rel="stylesheet" href="../assets/css/umum/tata-letak.css?v=final1">
   <!-- Gaya menu dan dialog mengikuti warna serta ukuran huruf Beranda. -->
   <link rel="stylesheet" href="../assets/css/mahasiswa/komponen-beranda.css">
@@ -774,28 +775,28 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
       <div class="isi-halaman">
         <header class="kepala-linimasa">
           <div>
-            <h1><?= $utasId === null ? 'Beranda' : 'Utas' ?></h1>
-            <p><?= $utasId === null ? 'Postingan terbaru mahasiswa TI' : 'Percakapan dalam satu rangkaian' ?></p>
+            <h1><?= $utasId === null ? sehati_t('Beranda') : sehati_t('Utas') ?></h1>
+            <p><?= $utasId === null ? sehati_t('Postingan terbaru mahasiswa TI') : sehati_t('Percakapan dalam satu rangkaian') ?></p>
           </div>
           <a class="tombol-tulis" href="<?= e($alamatFeed . $pemisahEditor . 'buat=1') ?>" aria-haspopup="dialog"
             aria-controls="buat-postingan">
-            Buat Postingan
+            <?= sehati_h('Buat Postingan') ?>
           </a>
         </header>
 
         <?php if ($pesanPostingan !== '' && !$bukaPenulis && !($kirimanEditor && $itemEditor)): ?>
-          <p class="alert alert-<?= e($jenisPesan) ?>" role="status"><?= e($pesanPostingan) ?></p>
+          <p class="alert alert-<?= e($jenisPesan) ?>" role="status"><?= e(sehati_t($pesanPostingan)) ?></p>
         <?php endif; ?>
 
         <?php if ($utasId !== null): ?>
           <div class="tautan-utas">
             <a class="btn btn-outline-primary btn-sm" href="Home.php#daftar-postingan">
-              Kembali ke Beranda
+              <?= sehati_h('Kembali ke Beranda') ?>
             </a>
           </div>
         <?php endif; ?>
 
-        <section id="daftar-postingan" class="daftar-postingan" aria-label="Postingan terbaru">
+        <section id="daftar-postingan" class="daftar-postingan" aria-label="<?= sehati_h('Postingan terbaru') ?>">
           <?php foreach ($postingan as $item): ?>
             <?php
             $namaPenulis = trim($item['nama']);
@@ -815,11 +816,11 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                       datetime="<?= e(str_replace(' ', 'T', $item['dibuat_pada'])) ?>"><?= e(date('d/m/Y · H:i', strtotime($item['dibuat_pada']))) ?></time>
                   </small>
                   <?php if ($item['induk_id'] !== null): ?>
-                    <span class="label-lanjutan">Lanjutan utas</span>
+                    <span class="label-lanjutan"><?= sehati_h('Lanjutan utas') ?></span>
                   <?php endif; ?>
                 </div>
 
-                <span class="kategori-postingan"><?= e($item['kategori']) ?></span>
+                <span class="kategori-postingan"><?= e(sehati_t($item['kategori'])) ?></span>
               </header>
 
               <p class="isi-postingan"><?= nl2br(e($item['isi'])) ?></p>
@@ -829,31 +830,31 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
               <?php if ($item['induk_id'] !== null): ?>
                 <p class="info-utas">
                   
-                  <a href="Home.php?utas=<?= $idAwalUtas ?>#postingan-<?= $idAwalUtas ?>">Lihat postingan awal dan utas</a>
+                  <a href="Home.php?utas=<?= $idAwalUtas ?>#postingan-<?= $idAwalUtas ?>"><?= sehati_h('Lihat postingan awal dan utas') ?></a>
                 </p>
               <?php elseif ((int) $item['jumlah_lanjutan'] > 0): ?>
                 <p class="info-utas">
                   
                   <a href="Home.php?utas=<?= $idAwalUtas ?>#daftar-postingan">
-                    Baca utas (<?= (int) $item['jumlah_lanjutan'] ?> lanjutan)
+                    <?= sehati_h('Baca utas (') ?><?= (int) $item['jumlah_lanjutan'] ?> <?= sehati_h('lanjutan)') ?>
                   </a>
                 </p>
               <?php endif; ?>
 
               <details class="pilihan-postingan<?= $pemilik ? '' : ' pilihan-publik' ?>">
-                <summary aria-label="Opsi postingan <?= $idItem ?>" title="Opsi postingan"><span
+                <summary aria-label="<?= sehati_h('Opsi postingan') ?> <?= $idItem ?>" title="<?= sehati_h('Opsi postingan') ?>"><span
                     aria-hidden="true">•••</span></summary>
                 <div class="isi-pilihan">
                   <?php if ($pemilik): ?>
                     <div class="menu-aksi-sendiri">
                       <a href="<?= e($alamatFeed . $pemisahEditor . 'editor=utas&pilih=' . $idItem) ?>"
                         aria-haspopup="dialog" data-mode="utas" data-item="<?= $idItem ?>" data-akar="<?= $idAwalUtas ?>">
-                        <?= ikonBeranda('pesan') ?> Lanjutkan Utas
+                        <?= ikonBeranda('pesan') ?> <?= sehati_h('Lanjutkan Utas') ?>
                       </a>
                       <a href="<?= e($alamatFeed . $pemisahEditor . 'editor=edit&pilih=' . $idItem) ?>"
                         aria-haspopup="dialog" data-mode="edit" data-item="<?= $idItem ?>" data-isi="<?= e($item['isi']) ?>"
                         data-kategori="<?= e($item['kategori']) ?>">
-                        <?= ikonBeranda('tulis') ?> Ubah
+                        <?= ikonBeranda('tulis') ?> <?= sehati_h('Ubah') ?>
                       </a>
                     </div>
                     <a class="aksi-menu-post aksi-peka" aria-haspopup="dialog" aria-controls="opsi-hapus"
@@ -862,7 +863,7 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                       <svg class="ikon-beranda" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 6h18M9 6V4h6v2M6 6l1 15h10l1-15M10 10v7m4-7v7" />
                       </svg>
-                      Hapus postingan
+                      <?= sehati_h('Hapus postingan') ?>
                     </a>
                   <?php else: ?>
                     <details class="lapor-dalam">
@@ -870,7 +871,7 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                         <svg class="ikon-beranda" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0" />
                         </svg>
-                        Laporkan
+                        <?= sehati_h('Laporkan') ?>
                         <span class="lapor-panah" aria-hidden="true"><?= ikonBeranda('panah') ?></span>
                       </summary>
                       <form class="form-laporan" method="post" action="<?= e($alamatFeed) ?>#postingan-<?= $idItem ?>">
@@ -878,15 +879,15 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                         <input type="hidden" name="id" value="<?= $idItem ?>">
                         <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_postingan']) ?>">
                         <fieldset>
-                          <legend>Pilih alasan laporan</legend>
+                          <legend><?= sehati_h('Pilih alasan laporan') ?></legend>
                           <?php foreach ($alasanValid as $alasanPilihan): ?>
                             <label class="alasan-laporan">
                               <input type="radio" name="alasan" value="<?= e($alasanPilihan) ?>" required>
-                              <span><?= e($alasanPilihan) ?></span>
+                              <span><?= e(sehati_t($alasanPilihan)) ?></span>
                             </label>
                           <?php endforeach; ?>
                         </fieldset>
-                        <button class="opsi-kirim" type="submit">Kirim laporan</button>
+                        <button class="opsi-kirim" type="submit"><?= sehati_h('Kirim laporan') ?></button>
                       </form>
                     </details>
                   <?php endif; ?>
@@ -898,7 +899,7 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
               ): ?>
                 <div class="alert alert-<?= in_array(($pesanLaporan['jenis'] ?? ''), ['success', 'warning'], true)
                   ? e($pesanLaporan['jenis']) : 'danger' ?> py-2" role="status">
-                  <?= e((string) ($pesanLaporan['pesan'] ?? '')) ?>
+                  <?= e(sehati_t((string) ($pesanLaporan['pesan'] ?? ''))) ?>
                 </div>
               <?php endif; ?>
 
@@ -912,17 +913,17 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                     aria-pressed="<?= (int) $item['sudah_suka'] > 0 ? 'true' : 'false' ?>"
                     aria-label="<?= (int) $item['sudah_suka'] > 0 ? 'Batalkan suka' : 'Sukai postingan' ?>">
                     <?= ikonBeranda('suka') ?>
-                    Suka <span class="jumlah-reaksi"><?= (int) $item['jumlah_suka'] ?></span>
+                    <?= sehati_h('Suka') ?> <span class="jumlah-reaksi"><?= (int) $item['jumlah_suka'] ?></span>
                   </button>
                 </form>
                 <details class="diskusi-postingan" id="komentar-<?= $idItem ?>" <?= $adaPesanKomentar ? 'open' : '' ?>>
-                  <summary><?= ikonBeranda('pesan') ?> Komentar <span
+                  <summary><?= ikonBeranda('pesan') ?> <?= sehati_h('Komentar') ?> <span
                       class="jumlah-reaksi"><?= (int) $item['jumlah_komentar'] ?></span></summary>
                   <div class="blok-komentar">
                     <?php if ($adaPesanKomentar): ?>
                       <p class="alert alert-<?= ($pesanKomentar['jenis'] ?? '') === 'success' ? 'success' : 'danger' ?>"
                         role="status">
-                        <?= e((string) ($pesanKomentar['pesan'] ?? '')) ?>
+                        <?= e(sehati_t((string) ($pesanKomentar['pesan'] ?? ''))) ?>
                       </p>
                     <?php endif; ?>
 
@@ -938,15 +939,15 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                             <time class="waktu-komentar"
                               datetime="<?= e(str_replace(' ', 'T', $komentar['dibuat_pada'])) ?>"><?= e(date('d/m/Y · H:i', strtotime($komentar['dibuat_pada']))) ?></time>
                             <button type="button" class="sh-link" data-balas="balas-form-<?= (int) $komentar['id'] ?>"
-                              aria-controls="balas-form-<?= (int) $komentar['id'] ?>" aria-expanded="false">Balas</button>
+                              aria-controls="balas-form-<?= (int) $komentar['id'] ?>" aria-expanded="false"><?= sehati_h('Balas') ?></button>
                             <?php if ((int) $komentar['mahasiswa_id'] === (int) $_SESSION['mahasiswa_id']): ?>
                               <form method="post" action="<?= e($alamatFeed) ?>#komentar-<?= (int) $item['id'] ?>"
-                                data-konfirmasi="Hapus komentar ini beserta balasannya?">
+                                data-konfirmasi="<?= sehati_h('Hapus komentar ini beserta balasannya?') ?>">
                                 <input type="hidden" name="aksi" value="hapus_komentar">
                                 <input type="hidden" name="postingan_id" value="<?= (int) $item['id'] ?>">
                                 <input type="hidden" name="komentar_id" value="<?= (int) $komentar['id'] ?>">
                                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_postingan']) ?>">
-                                <button type="submit" class="sh-link sh-hapus">Hapus</button>
+                                <button type="submit" class="sh-link sh-hapus"><?= sehati_h('Hapus') ?></button>
                               </form>
                             <?php endif; ?>
                           </div>
@@ -956,15 +957,15 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                             <input type="hidden" name="postingan_id" value="<?= (int) $item['id'] ?>">
                             <input type="hidden" name="induk_id" value="<?= (int) $komentar['id'] ?>">
                             <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_postingan']) ?>">
-                            <div class="sh-balas-label"><label for="balas-<?= (int) $komentar['id'] ?>">Membalas
+                            <div class="sh-balas-label"><label for="balas-<?= (int) $komentar['id'] ?>"><?= sehati_h('Membalas') ?>
                                 <strong><?= e($komentar['nama']) ?></strong></label><button type="button" class="sh-link"
-                                data-batal-balas>Batal</button></div>
+                                data-batal-balas><?= sehati_h('Batal') ?></button></div>
                             <div class="sh-komposer-komentar">
                               <?= sehatiAvatar((int) $_SESSION['mahasiswa_id'], $namaSaya, 'sh-avatar-balasan') ?>
                               <textarea class="form-control" id="balas-<?= (int) $komentar['id'] ?>" name="isi_komentar"
-                                rows="2" maxlength="500" required placeholder="Tulis balasan..."></textarea>
-                              <button type="submit" class="sh-kirim" aria-label="Kirim balasan"
-                                title="Kirim balasan"><?= ikonBeranda('kirim') ?></button>
+                                rows="2" maxlength="500" required placeholder="<?= sehati_h('Tulis balasan...') ?>"></textarea>
+                              <button type="submit" class="sh-kirim" aria-label="<?= sehati_h('Kirim balasan') ?>"
+                                title="<?= sehati_h('Kirim balasan') ?>"><?= ikonBeranda('kirim') ?></button>
                             </div>
                           </form>
                           <?php if (!empty($balasanKomentar[(int) $komentar['id']])): ?>
@@ -982,12 +983,12 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                                         datetime="<?= e(str_replace(' ', 'T', $balasan['dibuat_pada'])) ?>"><?= e(date('d/m/Y · H:i', strtotime($balasan['dibuat_pada']))) ?></time>
                                       <?php if ((int) $balasan['mahasiswa_id'] === (int) $_SESSION['mahasiswa_id']): ?>
                                         <form method="post" action="<?= e($alamatFeed) ?>#komentar-<?= (int) $item['id'] ?>"
-                                          data-konfirmasi="Hapus balasan ini?">
+                                          data-konfirmasi="<?= sehati_h('Hapus balasan ini?') ?>">
                                           <input type="hidden" name="aksi" value="hapus_komentar">
                                           <input type="hidden" name="postingan_id" value="<?= (int) $item['id'] ?>">
                                           <input type="hidden" name="komentar_id" value="<?= (int) $balasan['id'] ?>">
                                           <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_postingan']) ?>">
-                                          <button type="submit" class="sh-link sh-hapus">Hapus</button>
+                                          <button type="submit" class="sh-link sh-hapus"><?= sehati_h('Hapus') ?></button>
                                         </form>
                                       <?php endif; ?>
                                     </div>
@@ -1002,7 +1003,7 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                     <?php endforeach; ?>
 
                     <?php if (empty($komentarUtama[(int) $item['id']])): ?>
-                      <p class="sh-komentar-kosong">Belum ada komentar. Jadilah yang pertama menanggapi.</p>
+                      <p class="sh-komentar-kosong"><?= sehati_h('Belum ada komentar. Jadilah yang pertama menanggapi.') ?></p>
                     <?php endif; ?>
 
                     <form method="post" action="<?= e($alamatFeed) ?>#komentar-<?= (int) $item['id'] ?>"
@@ -1013,10 +1014,10 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
                       <div class="sh-komposer-komentar">
                         <?= sehatiAvatar((int) $_SESSION['mahasiswa_id'], $namaSaya, 'sh-avatar-komentar') ?>
                         <textarea class="form-control" id="isi-komentar-<?= (int) $item['id'] ?>" name="isi_komentar"
-                          rows="2" maxlength="500" required aria-label="Tulis komentar"
-                          placeholder="Tulis komentar..."></textarea>
-                        <button type="submit" class="sh-kirim" aria-label="Kirim komentar"
-                          title="Kirim komentar"><?= ikonBeranda('kirim') ?></button>
+                          rows="2" maxlength="500" required aria-label="<?= sehati_h('Tulis komentar') ?>"
+                          placeholder="<?= sehati_h('Tulis komentar...') ?>"></textarea>
+                        <button type="submit" class="sh-kirim" aria-label="<?= sehati_h('Kirim komentar') ?>"
+                          title="<?= sehati_h('Kirim komentar') ?>"><?= ikonBeranda('kirim') ?></button>
                       </div>
                     </form>
                   </div>
@@ -1028,9 +1029,9 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
           <?php if (!$postingan): ?>
             <div class="kartu-postingan linimasa-kosong">
               <span class="ikon-kosong"><?= ikonBeranda($utasId === null ? 'pesan' : 'info') ?></span>
-              <h2><?= $utasId === null ? 'Belum ada postingan' : 'Utas tidak tersedia' ?></h2>
+              <h2><?= $utasId === null ? sehati_t('Belum ada postingan') : sehati_t('Utas tidak tersedia') ?></h2>
               <p>
-                <?= $utasId === null ? 'Mulai percakapan pertama dengan teman seangkatanmu.' : 'Postingan awal tidak dapat ditampilkan.' ?>
+                <?= $utasId === null ? sehati_t('Mulai percakapan pertama dengan teman seangkatanmu.') : sehati_t('Postingan awal tidak dapat ditampilkan.') ?>
               </p>
             </div>
           <?php endif; ?>
@@ -1042,8 +1043,8 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
   <!-- Kartu penulis dibuka dari tombol Beranda maupun pintasan pada halaman mahasiswa lain. -->
   <dialog id="buat-postingan" class="kartu-penulis" aria-labelledby="judulBuatPostingan" <?= $bukaPenulis ? 'open' : '' ?>>
     <header class="kepala-penulis">
-      <h2 id="judulBuatPostingan">Buat Postingan</h2>
-      <a class="tutup-penulis" href="<?= e($alamatFeed) ?>#konten" aria-label="Tutup kartu postingan" data-tutup>×</a>
+      <h2 id="judulBuatPostingan"><?= sehati_h('Buat Postingan') ?></h2>
+      <a class="tutup-penulis" href="<?= e($alamatFeed) ?>#konten" aria-label="<?= sehati_h('Tutup kartu postingan') ?>" data-tutup>×</a>
     </header>
     <form method="post" action="Home.php">
       <input type="hidden" name="aksi" value="buat_postingan">
@@ -1053,30 +1054,30 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
         <strong><?= e($namaSaya) ?></strong>
       </div>
       <?php if ($bukaPenulis && $pesanPostingan !== ''): ?>
-        <p class="alert alert-danger" role="alert"><?= e($pesanPostingan) ?></p>
+        <p class="alert alert-danger" role="alert"><?= e(sehati_t($pesanPostingan)) ?></p>
       <?php endif; ?>
-      <label for="isiPostingan">Isi postingan</label>
+      <label for="isiPostingan"><?= sehati_h('Isi postingan') ?></label>
       <textarea id="isiPostingan" name="isi" aria-describedby="batasPostingan" rows="5" maxlength="1000" required
-        placeholder="Apa yang ingin kamu bagikan?"><?= e($isiPostingan) ?></textarea>
-      <div class="hitung-isi" id="batasPostingan">Maksimal 1.000 karakter</div>
-      <label for="kategoriPostingan">Kategori</label>
+        placeholder="<?= sehati_h('Apa yang ingin kamu bagikan?') ?>"><?= e($isiPostingan) ?></textarea>
+      <div class="hitung-isi" id="batasPostingan"><?= sehati_h('Maksimal 1.000 karakter') ?></div>
+      <label for="kategoriPostingan"><?= sehati_h('Kategori') ?></label>
       <select id="kategoriPostingan" name="kategori" required>
         <?php foreach ($kategoriValid as $kategori): ?>
-          <option value="<?= e($kategori) ?>" <?= $kategoriDipilih === $kategori ? 'selected' : '' ?>><?= e($kategori) ?>
+          <option value="<?= e($kategori) ?>" <?= $kategoriDipilih === $kategori ? 'selected' : '' ?>><?= e(sehati_t($kategori)) ?>
           </option>
         <?php endforeach; ?>
       </select>
       <footer class="kaki-penulis">
-        <a class="batal-penulis" href="<?= e($alamatFeed) ?>#konten" data-tutup>Batal</a>
-        <button class="tombol-tulis" type="submit"><?= ikonBeranda('kirim') ?> Terbitkan</button>
+        <a class="batal-penulis" href="<?= e($alamatFeed) ?>#konten" data-tutup><?= sehati_h('Batal') ?></a>
+        <button class="tombol-tulis" type="submit"><?= ikonBeranda('kirim') ?> <?= sehati_h('Terbitkan') ?></button>
       </footer>
     </form>
   </dialog>
   <!-- Kedua pilihan menggunakan satu dialog. Formulir hanya menampilkan tindakan yang dipilih. -->
   <dialog id="editor-postingan" class="kartu-penulis" aria-labelledby="judulEditor" <?= $itemEditor ? 'open' : '' ?>>
     <header class="kepala-penulis">
-      <h2 id="judulEditor"><?= $judulEditor ?></h2>
-      <a class="tutup-penulis" href="<?= e($kembaliEditor) ?>" aria-label="Tutup formulir" data-tutup>×</a>
+      <h2 id="judulEditor"><?= sehati_h($judulEditor) ?></h2>
+      <a class="tutup-penulis" href="<?= e($kembaliEditor) ?>" aria-label="<?= sehati_h('Tutup formulir') ?>" data-tutup>×</a>
     </header>
     <form method="post" action="<?= e($alamatFeed) ?>">
       <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_postingan']) ?>">
@@ -1085,45 +1086,43 @@ $namaSaya = (string) ($akun['nama'] ?? $_SESSION['nama'] ?? 'Mahasiswa');
       <input type="hidden" name="id" value="<?= (int) $idEditor ?>" <?= $lanjutEditor ? 'disabled' : '' ?>>
       <input type="hidden" name="induk_id" value="<?= (int) ($itemEditor['induk_id'] ?? $idEditor) ?>" <?= $lanjutEditor ? '' : 'disabled' ?>>
       <?php if ($kirimanEditor && $itemEditor && $pesanPostingan !== ''): ?>
-        <p class="alert alert-danger" role="alert"><?= e($pesanPostingan) ?></p>
+        <p class="alert alert-danger" role="alert"><?= e(sehati_t($pesanPostingan)) ?></p>
       <?php endif; ?>
-      <label for="isiEditor"><?= $lanjutEditor ? 'Tulis lanjutan utas' : 'Isi postingan' ?></label>
+      <label for="isiEditor"><?= $lanjutEditor ? sehati_t('Tulis lanjutan utas') : sehati_t('Isi postingan') ?></label>
       <textarea id="isiEditor" name="isi" rows="5" maxlength="1000" required><?= e($isiEditor) ?></textarea>
       <div class="kategori-editor" <?= $lanjutEditor ? 'hidden' : '' ?>>
-        <label for="kategoriEditor">Kategori</label>
+        <label for="kategoriEditor"><?= sehati_h('Kategori') ?></label>
         <select id="kategoriEditor" name="kategori" required <?= $lanjutEditor ? 'disabled' : '' ?>>
           <?php foreach ($kategoriValid as $kategori): ?>
-            <option value="<?= e($kategori) ?>" <?= $kategori === $kategoriEditor ? 'selected' : '' ?>><?= e($kategori) ?>
+            <option value="<?= e($kategori) ?>" <?= $kategori === $kategoriEditor ? 'selected' : '' ?>><?= e(sehati_t($kategori)) ?>
             </option>
           <?php endforeach; ?>
         </select>
       </div>
       <footer class="kaki-penulis">
-        <a class="batal-penulis" href="<?= e($kembaliEditor) ?>" data-tutup>Batal</a>
+        <a class="batal-penulis" href="<?= e($kembaliEditor) ?>" data-tutup><?= sehati_h('Batal') ?></a>
         <button class="tombol-tulis"
-          type="submit"><?= $lanjutEditor ? 'Terbitkan Lanjutan' : 'Simpan Perubahan' ?></button>
+          type="submit"><?= $lanjutEditor ? sehati_t('Terbitkan Lanjutan') : sehati_t('Simpan Perubahan') ?></button>
       </footer>
     </form>
   </dialog>
   <!-- Hanya konfirmasi yang mengirim POST. Tautan menu sendiri aman dibuka atau dibatalkan. -->
   <dialog id="opsi-hapus" class="opsi-dialog" aria-labelledby="judul-hapus" aria-describedby="akibat-hapus" <?= $itemOpsi && $opsiDiminta === 'hapus' ? 'open' : '' ?>>
     <header>
-      <h2 id="judul-hapus">Hapus postingan?</h2>
-      <a class="opsi-tutup" href="<?= e($kembaliOpsi) ?>" data-batal-opsi aria-label="Tutup konfirmasi hapus">×</a>
+      <h2 id="judul-hapus"><?= sehati_h('Hapus postingan?') ?></h2>
+      <a class="opsi-tutup" href="<?= e($kembaliOpsi) ?>" data-batal-opsi aria-label="<?= sehati_h('Tutup konfirmasi hapus') ?>">×</a>
     </header>
     <form method="post" action="<?= e($alamatFeed) ?>">
       <input type="hidden" name="aksi" value="hapus_postingan">
       <input type="hidden" name="id" value="<?= $itemOpsi && $opsiDiminta === 'hapus' ? (int) $idOpsi : '' ?>">
       <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_postingan']) ?>">
       <p id="akibat-hapus">
-        <span data-dampak="akar" <?= $itemOpsi && $itemOpsi['induk_id'] !== null ? 'hidden' : '' ?>>Postingan ini beserta
-          semua lanjutan utasnya akan dihapus secara permanen.</span>
-        <span data-dampak="lanjutan" <?= !$itemOpsi || $itemOpsi['induk_id'] === null ? 'hidden' : '' ?>>Lanjutan utas ini
-          akan dihapus secara permanen. Postingan awal tetap bisa dibaca.</span>
+        <span data-dampak="akar" <?= $itemOpsi && $itemOpsi['induk_id'] !== null ? 'hidden' : '' ?>><?= sehati_h('Postingan ini beserta semua lanjutan utasnya akan dihapus secara permanen.') ?></span>
+        <span data-dampak="lanjutan" <?= !$itemOpsi || $itemOpsi['induk_id'] === null ? 'hidden' : '' ?>><?= sehati_h('Lanjutan utas ini akan dihapus secara permanen. Postingan awal tetap bisa dibaca.') ?></span>
       </p>
       <div class="opsi-kaki">
-        <a class="opsi-batal" href="<?= e($kembaliOpsi) ?>" data-batal-opsi>Batal</a>
-        <button class="opsi-kirim hapus" type="submit">Hapus</button>
+        <a class="opsi-batal" href="<?= e($kembaliOpsi) ?>" data-batal-opsi><?= sehati_h('Batal') ?></a>
+        <button class="opsi-kirim hapus" type="submit"><?= sehati_h('Hapus') ?></button>
       </div>
     </form>
   </dialog>

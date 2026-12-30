@@ -7,7 +7,7 @@ for (const tombol of document.querySelectorAll('[data-toggle-password]')) {
     const tampil = input.type === 'password';
     input.type = tampil ? 'text' : 'password';
     tombol.setAttribute('aria-pressed', String(tampil));
-    tombol.setAttribute('aria-label', (tampil ? 'Sembunyikan ' : 'Tampilkan ') + tombol.dataset.label);
+    tombol.setAttribute('aria-label', (tampil ? window.sehatiT('Sembunyikan ') : window.sehatiT('Tampilkan ')) + tombol.dataset.label);
     tombol.querySelector('.garis-mata')?.classList.toggle('d-none', !tampil);
   });
 }
@@ -21,8 +21,8 @@ if (formulir) {
 
   // Aturan isian menghasilkan pesan per kolom; pencocokan kredensial tetap dilakukan di PHP.
   function pesanError(input) {
-    if (input.id === 'username' && !input.value.trim()) return 'Nama pengguna wajib diisi.';
-    if (input.id === 'password' && !input.value) return 'Kata sandi wajib diisi.';
+    if (input.id === 'username' && !input.value.trim()) return window.sehatiT('Nama pengguna wajib diisi.');
+    if (input.id === 'password' && !input.value) return window.sehatiT('Kata sandi wajib diisi.');
     return '';
   }
 

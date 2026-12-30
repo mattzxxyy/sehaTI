@@ -7,7 +7,7 @@
   const notice = document.querySelector("#rb-notice");
   const tell = (message, error = false) => {
     if (!notice) return;
-    notice.textContent = message;
+    notice.textContent = window.sehatiT(message);
     notice.classList.toggle("rb-error", error);
     notice.hidden = false;
   };
@@ -48,13 +48,13 @@
       end.min = local(utc(start.value) + 60000);
       const mins = Math.round((utc(end.value) - utc(start.value)) / 60000);
       end.setCustomValidity(
-        mins > 0 ? "" : "Jam selesai harus setelah jam mulai.",
+        mins > 0 ? "" : window.sehatiT("Jam selesai harus setelah jam mulai."),
       );
       if (duration)
         duration.textContent =
           mins > 0
-            ? `Durasi: ${Math.floor(mins / 60)} jam ${mins % 60} menit`
-            : "Periksa jam selesai.";
+            ? document.documentElement.lang === "en" ? `Duration: ${Math.floor(mins / 60)} hr ${mins % 60} min` : `Durasi: ${Math.floor(mins / 60)} jam ${mins % 60} menit`
+            : window.sehatiT("Periksa jam selesai.");
     };
     start.addEventListener("change", () => update(true));
     end.addEventListener("change", () => {
@@ -124,20 +124,20 @@
       });
       if (res.status === 401 || res.status === 403) {
         stopped = true;
-        tell(res.status === 401 ? "Sesi berakhir. Masuk kembali untuk melanjutkan." : "Akses ruang berubah. Muat ulang halaman untuk melihat kondisi terbaru.", true);
+        tell(res.status === 401 ? window.sehatiT("Sesi berakhir. Masuk kembali untuk melanjutkan.") : window.sehatiT("Akses ruang berubah. Muat ulang halaman untuk melihat kondisi terbaru."), true);
         return;
       }
-      if (!res.ok) throw new Error("Diskusi belum dapat diperbarui.");
+      if (!res.ok) throw new Error(window.sehatiT("Diskusi belum dapat diperbarui."));
       const data = await res.json();
       if (!data.ok)
-        throw new Error(data.message || "Diskusi belum dapat diperbarui.");
+        throw new Error(data.message || window.sehatiT("Diskusi belum dapat diperbarui."));
       if (busy || started !== generation) return;
       const count = wrap.querySelector("[data-member-count]");
       if (count) count.textContent = data.anggota;
       const tab = wrap.querySelector(".rb-tab-count");
       if (tab) tab.textContent = data.anggota;
       const status = wrap.querySelector("[data-room-status]");
-      if (status) status.textContent = data.status;
+      if (status) status.textContent = window.sehatiT(data.status);
       if (revision !== data.revision && !hasDraft()) {
         const open = [...feed.querySelectorAll(".rb-comments[open]")].map(
           (el) => el.id,
@@ -155,7 +155,7 @@
     } catch (e) {
       if (force)
         tell(
-          "Diskusi belum dapat diperbarui. Muat ulang halaman bila diperlukan.",
+          window.sehatiT("Diskusi belum dapat diperbarui. Muat ulang halaman bila diperlukan."),
           true,
         );
     } finally {
@@ -188,7 +188,7 @@
     const data = new FormData(form);
     data.set("ajax", "1");
     let pesanGagal =
-      "Tindakan belum dapat dipastikan. Muat ulang halaman sebelum mencoba lagi.";
+      window.sehatiT("Tindakan belum dapat dipastikan. Muat ulang halaman sebelum mencoba lagi.");
     try {
       const res = await fetch(form.action, {
         method: "POST",
@@ -198,7 +198,7 @@
       });
       if (res.status === 401 || res.status === 403) {
         stopped = true;
-        pesanGagal = res.status === 401 ? "Sesi berakhir. Masuk kembali untuk melanjutkan." : "Akses ruang berubah. Muat ulang halaman.";
+        pesanGagal = res.status === 401 ? window.sehatiT("Sesi berakhir. Masuk kembali untuk melanjutkan.") : window.sehatiT("Akses ruang berubah. Muat ulang halaman.");
         throw new Error("akses berubah");
       }
       const result = await res.json();
@@ -206,13 +206,13 @@
         pesanGagal =
           typeof result.message === "string" && result.message
             ? result.message
-            : "Tindakan belum berhasil. Coba lagi nanti.";
+            : window.sehatiT("Tindakan belum berhasil. Coba lagi nanti.");
         throw new Error("reaksi gagal");
       }
       // Server mengirim jumlah dan status terbaru dalam respons POST yang sama.
       if (!result.reaction || !button) {
         pesanGagal =
-          "Suka tersimpan. Muat ulang halaman untuk melihat perubahan.";
+          window.sehatiT("Suka tersimpan. Muat ulang halaman untuk melihat perubahan.");
         throw new Error("respons tidak lengkap");
       }
       const { liked, count } = result.reaction;
@@ -220,7 +220,7 @@
       button.setAttribute("aria-pressed", String(liked));
       button.setAttribute(
         "aria-label",
-        liked ? "Batalkan suka" : "Sukai diskusi",
+        liked ? window.sehatiT("Batalkan suka") : window.sehatiT("Sukai diskusi"),
       );
       button.querySelector("[data-like-count]").textContent = count;
       revision = "";
