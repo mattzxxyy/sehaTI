@@ -1,0 +1,753 @@
+/* Kotak masuk dan percakapan: catatan, daftar teman, kehadiran, riwayat, editor pesan, dan penyesuaian layar. */
+/* Daftar dan chat berbagi satu bidang. Pemisah kolom hanya muncul di layar lebar. */
+.halaman-pesan .layout>#konten {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 440px;
+  padding: clamp(20px, 3.2vw, 48px) clamp(18px, 3.4vw, 54px) 24px;
+}
+
+.ps-ruang {
+  display: grid;
+  grid-template-columns: minmax(235px, .84fr) minmax(0, 1.7fr);
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.ps-inbox,
+.ps-chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ps-inbox {
+  padding-right: clamp(16px, 2.1vw, 32px);
+  overflow: auto;
+}
+
+.ps-chat {
+  border-left: 1px solid var(--garis-halus);
+  padding-left: clamp(18px, 2.3vw, 36px);
+}
+
+.ps-inbox h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  line-height: 1.14;
+  letter-spacing: -.05em;
+}
+
+.ps-inbox h2 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 680;
+}
+
+.ps-cari {
+  position: relative;
+  display: block;
+  margin: 18px 0 12px;
+}
+
+.ps-cari .ikon-menu {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  width: 17px;
+  color: var(--sekunder);
+}
+
+.ps-cari input {
+  width: 100%;
+  padding: 9px 12px 9px 39px;
+  min-height: 42px;
+  font: inherit;
+  font-size: .9rem;
+}
+
+/* Daftar catatan menampilkan aktivitas singkat pemilik dan teman sebelum daftar percakapan. */
+.ps-catatan {
+  padding: 9px 0 15px;
+  border-bottom: 1px solid var(--garis-halus);
+}
+
+.ps-info summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.ps-info summary::-webkit-details-marker {
+  display: none;
+}
+
+.ps-judul-nota {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ps-judul-nota h2 {
+  font-size: .9rem;
+}
+
+.ps-tulis-nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 2px;
+  color: var(--aksen);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 620;
+}
+
+.ps-tulis-nota:hover {
+  text-decoration: underline;
+}
+
+.ps-tulis-nota .ikon-menu {
+  width: 15px;
+  height: 15px;
+}
+
+/* Catatan singkat ditempatkan di atas avatar dan nama pemilik diletakkan di bawahnya. */
+.ps-pita {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 4px 8px;
+  scroll-snap-type: x proximity;
+}
+
+.ps-nota {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  align-items: end;
+  gap: 5px;
+  flex: 0 0 84px;
+  min-width: 0;
+  color: var(--judul);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.ps-isi-nota {
+  position: relative;
+  max-width: 100%;
+  margin-bottom: 2px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: #e6eef7;
+  color: #25415e;
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 560;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+
+.ps-isi-nota::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.ps-nota:hover .ps-isi-nota {
+  background: #d8e7f5;
+}
+
+.ps-nota small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sekunder);
+  font-size: .77rem;
+}
+
+.ps-pita .ps-potret {
+  padding: 2px;
+  border: 1px solid #b8c9da;
+  border-radius: 50%;
+}
+
+.ps-pita .ps-potret:has([data-status="Aktif di pesan"]) {
+  border-color: #76ac98;
+}
+
+.ps-pita .ps-potret:has([data-status="Baru saja aktif"]) {
+  border-color: #c0a069;
+}
+
+.ps-plus {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--kanvas);
+  border-radius: 50%;
+  background: var(--aksen);
+  color: white;
+}
+
+.ps-plus .ikon-menu {
+  width: 11px;
+  height: 11px;
+}
+
+/* Editor catatan dibuka sebagai dialog di atas halaman. */
+.ps-editor {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(370px, calc(100vw - 30px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  overflow: auto;
+  border: 1px solid #c5d3df;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--judul);
+  box-shadow: 0 18px 56px #152c4733;
+}
+
+.ps-editor:not([open]) {
+  display: none;
+}
+
+.ps-editor::backdrop {
+  background: rgb(20 39 60 / 42%);
+}
+
+.ps-editor h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
+}
+
+.ps-editor form {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ps-editor label {
+  font-size: .9rem;
+  font-weight: 620;
+}
+
+.ps-editor input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #aebfcf;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--judul);
+}
+
+.ps-batas {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--sekunder);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.ps-batas output {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-batas output.berlebih {
+  color: #973750;
+}
+
+.ps-aksi-nota {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.ps-batal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding-inline: 6px;
+  font-size: .88rem;
+  color: var(--sekunder);
+  text-decoration: none;
+}
+
+.ps-sekunder {
+  color: var(--sekunder);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.ps-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #265075;
+  background: #dceaf6;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.ps-corak-1 {
+  background: #f4e6dc;
+  color: #81481f;
+}
+
+.ps-corak-2 {
+  background: #e4e6f7;
+  color: #544983;
+}
+
+.ps-corak-3 {
+  background: #dbefe9;
+  color: #266554;
+}
+
+.ps-nota .ps-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: .8rem;
+}
+
+.ps-daftar {
+  padding-top: 16px;
+}
+
+.ps-daftar h2 {
+  margin-bottom: 7px;
+}
+
+.ps-inbox .pilihan-pesan {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 11px 7px;
+  border-bottom: 1px solid var(--garis-halus);
+  color: var(--judul);
+  text-decoration: none;
+}
+
+.ps-inbox .pilihan-pesan[hidden],
+.halaman-pesan [hidden] {
+  display: none;
+}
+
+.ps-inbox .pilihan-pesan:hover {
+  background: #e9f0f6a6;
+}
+
+.ps-inbox .pilihan-pesan[aria-current] {
+  background: #e6eef7;
+  box-shadow: inset 3px 0 var(--aksen);
+}
+
+.ps-potret {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.ps-titik {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--kanvas);
+  border-radius: 50%;
+  background: #768493;
+}
+
+.ps-titik[data-status="Aktif di pesan"] {
+  background: #288452;
+}
+
+.ps-titik[data-status="Baru saja aktif"] {
+  background: #ac7415;
+}
+
+.ps-ringkas {
+  min-width: 0;
+}
+
+.ps-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ps-baris+.ps-baris {
+  margin-top: 3px;
+}
+
+.ps-nama,
+.pratinjau-pesan {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ps-nama {
+  font-size: .95rem;
+  font-weight: 620;
+}
+
+.ps-baris time,
+.ps-jumlah {
+  flex: none;
+  font-size: .72rem;
+}
+
+.ps-baris time,
+.pratinjau-pesan {
+  color: var(--sekunder);
+}
+
+.pratinjau-pesan {
+  font-size: .85rem;
+}
+
+.ps-baru .pratinjau-pesan {
+  font-weight: 650;
+  color: var(--judul);
+}
+
+.ps-jumlah {
+  padding: 1px 6px;
+  border-radius: 14px;
+  color: white;
+  background: var(--aksen);
+}
+
+.ps-kepala {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  padding: 1px 0 14px;
+  border-bottom: 1px solid var(--garis-halus);
+}
+
+.ps-identitas {
+  min-width: 0;
+  flex: 1;
+}
+
+.ps-identitas h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+.ps-identitas small {
+  display: block;
+  color: var(--sekunder);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.ps-identitas #kehadiran:empty {
+  display: none;
+}
+
+.ps-identitas #kehadiran:not(:empty)+[data-teks-status] {
+  display: none;
+}
+
+.ps-info summary,
+.ps-kembali,
+.ps-suka,
+.ps-kirim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aksen);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ps-kembali {
+  display: none;
+}
+
+.ps-kembali .ikon-menu {
+  transform: rotate(90deg);
+}
+
+.ps-info summary:hover,
+.ps-suka:hover,
+.ps-kembali:hover {
+  background: #e4edf5;
+}
+
+.ps-info>div {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 100%;
+  padding: 13px 16px;
+  width: min(275px, 100%);
+  border: 1px solid var(--garis-halus);
+  background: var(--nav);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.ps-info p {
+  margin: 5px 0;
+}
+
+.ps-riwayat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 4px;
+}
+
+/* Riwayat mengatur jarak elemen dan aliran percakapan dalam area gulir. */
+.ps-riwayat>* {
+  flex: none;
+}
+
+.ps-riwayat .pemisah-hari {
+  align-self: center;
+  padding: 7px 0;
+  font-size: .76rem;
+  color: var(--sekunder);
+}
+
+.ps-riwayat .gelembung-pesan {
+  align-self: flex-start;
+  max-width: min(84%, 46ch);
+  padding: 8px 12px 6px;
+  background: #e6edf3;
+  border-radius: 13px 13px 13px 3px;
+  color: var(--judul);
+  overflow-wrap: anywhere;
+}
+
+.ps-riwayat .gelembung-pesan.keluar {
+  align-self: flex-end;
+  border-radius: 13px 13px 3px 13px;
+  background: #d9e9f9;
+}
+
+.gelembung-pesan p {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.46;
+  white-space: pre-wrap;
+}
+
+.gelembung-pesan small {
+  display: block;
+  text-align: right;
+  margin-top: 3px;
+  font-size: .7rem;
+  color: #4d6278;
+}
+
+.ps-riwayat .pesan-kosong,
+.ps-awal {
+  margin: auto;
+  text-align: center;
+  color: var(--sekunder);
+}
+
+.ps-riwayat .pesan-kosong {
+  max-width: 30ch;
+  font-size: .92rem;
+}
+
+.ps-awal {
+  padding: 22px;
+}
+
+.ps-awal .ikon-menu {
+  width: 34px;
+  height: 34px;
+  color: var(--aksen);
+}
+
+.ps-awal h2 {
+  margin: 12px 0 4px;
+  font-size: 1.2rem;
+  color: var(--judul);
+}
+
+.ps-awal p {
+  margin: 0;
+}
+
+/* Formulir pengiriman mempertahankan posisi kolom pesan dan tombol dalam panel percakapan. */
+.ps-chat .form-pesan {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--garis-halus);
+}
+
+.ps-chat .form-pesan #isi-pesan {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 20px;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.ps-simpan,
+.ps-kirim {
+  background: var(--aksen);
+  color: white;
+}
+
+.ps-simpan {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 15px;
+  min-height: 38px;
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+}
+
+.ps-simpan:hover,
+.ps-kirim:hover {
+  background: #173f6d;
+}
+
+.ps-suka {
+  font-size: 1.05rem;
+}
+
+.ps-flash {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid #37725c;
+  font-size: .9rem;
+}
+
+.ps-flash.galat {
+  border-color: #aa6e27;
+}
+
+.ps-flash {
+  flex: none;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.ps-sekunder a {
+  color: var(--aksen);
+  font-weight: 600;
+}
+
+.ps-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .ps-ruang {
+    display: block;
+  }
+
+  .ps-inbox,
+  .ps-chat {
+    height: 100%;
+    padding: 0;
+    border: none;
+  }
+
+  .ps-kembali {
+    display: inline-flex;
+  }
+
+  .ps-ruang.terbuka .ps-inbox,
+  .ps-ruang:not(.terbuka) .ps-chat {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .halaman-pesan .layout>#konten {
+    height: calc(100vh - 54px);
+    height: calc(100dvh - 54px);
+    min-height: 290px;
+    padding: 14px clamp(12px, 4vw, 22px) calc(74px + env(safe-area-inset-bottom));
+  }
+
+  .ps-chat {
+    min-height: 205px;
+  }
+
+  .ps-kepala {
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  .ps-kembali,
+  .ps-suka,
+  .ps-kirim,
+  .ps-info summary {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,129 @@
+/* Hasil pencarian: kepala halaman, kolom pencarian, kategori hasil, ringkasan, serta daftar item. */
+.kepala-cari {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kepala-cari p {
+  margin: 6px 0 0;
+  color: #526174;
+  font-size: 14px;
+}
+
+.label-demo,
+.label-jenis {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background-color: #eef2f7;
+  color: #44536a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Form pencarian mengatur label, kolom, dan tombol agar mudah dibaca pada ruang yang tersedia. */
+.form-hasil-cari {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 170px) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.form-hasil-cari label {
+  display: block;
+  margin-bottom: 5px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-hasil-cari .form-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-hasil-cari button {
+  min-height: 40px;
+}
+
+.ringkasan-cari {
+  margin: 20px 0 10px;
+  color: #334155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.contoh-cari a {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background-color: #e4edff;
+  color: #234d96;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.contoh-cari a:hover {
+  text-decoration: underline;
+}
+
+/* Daftar hasil memakai garis pemisah dan identitas visual untuk membedakan setiap item. */
+.daftar-hasil-cari {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-cari {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #1e293b;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.item-cari:hover,
+.item-cari:focus-visible {
+  background-color: #f4f7ff;
+}
+
+.item-cari:focus-visible {
+  outline: 2px solid #3863a8;
+  outline-offset: 2px;
+}
+
+.item-cari strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 15px;
+}
+
+.item-cari small {
+  display: block;
+  margin-top: 3px;
+  color: #526174;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  /* Form pencarian mengatur label, kolom, dan tombol agar mudah dibaca pada ruang yang tersedia. */
+  .form-hasil-cari {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

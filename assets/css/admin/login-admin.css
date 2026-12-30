@@ -1,0 +1,564 @@
+/* Halaman autentikasi admin dan komponen verifikasi reset; aturan lokal menjaga konsistensi dengan tampilan akun. */
+/* Aturan dasar mengatur warna, tipografi, ukuran elemen, dan latar halaman. */
+:root {
+  --biru: #12648c;
+  --teks: #193a50;
+  --abu: #637887;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--teks);
+}
+
+a {
+  color: var(--biru);
+}
+
+/* Panel pengenalan menampilkan identitas visual dan ilustrasi penggunaan sehaTI. */
+.panel-kiri {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(2, 30, 50, .32), rgba(2, 30, 50, .40)),
+    url('../../gambar/background_login_sehaTI.png') center / cover no-repeat, #053654;
+  color: #fff;
+}
+
+.logo-simbol {
+  width: 102px;
+  height: 102px;
+  object-fit: contain;
+}
+
+.logo-tulisan {
+  width: 165px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.konten-kiri-naik {
+  transform: translateY(-35px);
+}
+
+.judul-kiri {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 750;
+  letter-spacing: -.5px;
+  line-height: 1.15;
+}
+
+.judul-kiri span {
+  white-space: nowrap;
+}
+
+.satu-hati {
+  background: linear-gradient(135deg, #E6CA65 0%, #D4AF37 50%, #996515 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+.satu-ti {
+  color: #8de5f4;
+}
+
+.deskripsi-kiri {
+  max-width: 520px;
+  color: #e4f0f7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.catatan-kiri {
+  color: #e1ecf2;
+  font-size: 11.5px;
+}
+
+/* Kartu contoh postingan memperkenalkan pola identitas dan interaksi sehaTI pada panel akun. */
+.area-postingan {
+  position: relative;
+  height: clamp(250px, 37vh, 325px);
+}
+
+.kartu-postingan {
+  position: absolute;
+  padding: 14px;
+  border: 1px solid #e1ebf1;
+  border-radius: 16px;
+  background: #fff;
+  color: #213c4e;
+  box-shadow: 0 16px 32px rgba(0, 17, 35, .26);
+  transform: rotate(var(--miring));
+}
+
+.kartu-utama {
+  top: 18%;
+  left: 0;
+  width: 61%;
+  --miring: -3deg;
+  z-index: 2;
+  animation: melayang-a 5.4s ease-in-out infinite;
+}
+
+.kartu-kedua {
+  top: 0;
+  right: 0;
+  width: 37%;
+  --miring: 4deg;
+  z-index: 3;
+  animation: melayang-b 6.2s ease-in-out infinite;
+}
+
+.kartu-balasan {
+  bottom: 2%;
+  right: 2%;
+  width: 57%;
+  --miring: 2.5deg;
+  z-index: 4;
+  animation: melayang-a 5.9s ease-in-out infinite;
+}
+
+@keyframes melayang-a {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--miring));
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(var(--miring));
+  }
+}
+
+@keyframes melayang-b {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--miring));
+  }
+
+  50% {
+    transform: translateY(7px) rotate(var(--miring));
+  }
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: #ebe5fa;
+  color: #6652a4;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.avatar-biru {
+  background: #def0f8;
+  color: #276f91;
+}
+
+.avatar-hijau {
+  background: #ddf1e7;
+  color: #377d5d;
+}
+
+.nama-post {
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+
+.waktu-post {
+  font-size: 11.5px;
+  color: #596f7e;
+}
+
+.isi-post {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tag-topik {
+  font-size: 11.5px;
+  color: #12668e;
+  font-weight: 700;
+}
+
+.aksi-post {
+  border-top: 1px solid #e5edf2;
+  color: #526b7b;
+  font-size: 11.5px;
+}
+
+/* Formulir memuat isian, umpan balik validasi, dan tombol pengiriman. */
+.panel-kanan {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: white;
+}
+
+.form-shell {
+  max-width: 440px;
+}
+
+.judul-form {
+  color: #15384f;
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.subjudul-form {
+  color: var(--abu);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.nama-sehati {
+  color: var(--biru);
+}
+
+.warna-emas {
+  color: #996515;
+}
+
+.form-label {
+  margin-bottom: 6px;
+  color: #294b60;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+  border: 1px solid #d5e1e9;
+  border-radius: 9px;
+  background-color: #f8fafc;
+  color: #21394d;
+  font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #358ab4;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(30, 126, 170, .14);
+}
+
+.form-control[readonly] {
+  background-color: #eef3f6;
+}
+
+.form-control::placeholder {
+  color: #788a98;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #b42318;
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, .12);
+}
+
+.invalid-feedback.d-block {
+  font-size: 12.5px;
+}
+
+.sandi-wrap {
+  position: relative;
+}
+
+.sandi-wrap .form-control {
+  padding-right: 52px;
+}
+
+.lihat-sandi {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #4c697c;
+}
+
+.lihat-sandi:hover,
+.lihat-sandi:focus-visible {
+  color: var(--biru);
+  background: #e6f0f5;
+}
+
+.lihat-sandi svg {
+  width: 21px;
+  height: 21px;
+}
+
+.btn-masuk {
+  min-height: 49px;
+  border-color: var(--biru);
+  background: var(--biru);
+  font-weight: 700;
+}
+
+.btn-masuk:hover,
+.btn-masuk:focus-visible {
+  border-color: #0b4b70;
+  background: #0b4b70;
+}
+
+.btn-daftar {
+  min-height: 49px;
+  border: 1px solid #d5e5ef;
+  background: #edf5f9;
+  color: #165878;
+  font-weight: 700;
+}
+
+.btn-daftar:hover {
+  border-color: #bad7e6;
+  background: #e0f0f7;
+  color: #104963;
+}
+
+.btn-kembali {
+  color: var(--biru);
+  text-decoration: none;
+}
+
+.btn-kembali:hover {
+  color: #0b4b70;
+}
+
+.btn-kembali svg {
+  width: 32px;
+  height: 32px;
+}
+
+.teks-bantuan {
+  color: #637887;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.info-reset {
+  border: 1px solid #cee1ec;
+  background: #eff7fb;
+  color: #214f66;
+  font-size: 13px;
+}
+
+.kendala-tetap {
+  min-height: 48px;
+  border: 1px solid #d5e1e9;
+  border-radius: 9px;
+  background: #eef3f6;
+}
+
+/* Media query menyesuaikan susunan panel dan formulir terhadap lebar serta tinggi layar. */
+@media (min-width: 992px) and (max-height: 790px) {
+  .panel-kiri {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .logo-simbol {
+    width: 88px;
+    height: 88px;
+  }
+
+  .logo-tulisan {
+    width: 150px;
+  }
+
+  .area-postingan {
+    height: 265px;
+  }
+
+  .kartu-postingan {
+    padding: 11px;
+  }
+
+  .isi-post {
+    font-size: 12.5px;
+    margin-bottom: 8px !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .kartu-utama {
+    width: 62%;
+  }
+
+  .kartu-kedua {
+    width: 40%;
+  }
+
+  .kartu-balasan {
+    width: 62%;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body {
+    background: linear-gradient(135deg, rgba(2, 30, 50, .55), rgba(2, 30, 50, .75)),
+      url('../../gambar/background_login_sehaTI.png') center / cover no-repeat, #053654;
+  }
+
+  .panel-kanan {
+    background: transparent;
+  }
+
+  .logo-mobile {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 7px rgba(0, 0, 0, .24));
+  }
+
+  .form-shell {
+    background: rgba(255, 255, 255, .96);
+    border-radius: 18px;
+    box-shadow: 0 18px 44px rgba(0, 16, 32, .25);
+  }
+
+  .form-control,
+  .form-select {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .logo-mobile {
+    width: 76px;
+    height: 76px;
+  }
+
+  .form-shell {
+    border-radius: 16px;
+  }
+
+  .judul-form {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kartu-postingan {
+    animation: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .panel-kanan {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* Elemen khusus reset sandi; tidak mengubah aturan halaman login mahasiswa. */
+.reset-informasi {
+  border: 1px solid #d5e1e9;
+  border-radius: 9px;
+  background: #f8fafc;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.reset-informasi dt {
+  color: #637887;
+  font-weight: 600;
+}
+
+.reset-informasi dd {
+  margin: 0;
+  color: #193a50;
+}
+
+.reset-informasi .detail+.detail {
+  border-top: 1px solid #e4ecf1;
+  padding-top: 9px;
+  margin-top: 9px;
+}
+
+.reset-sandi-hasil {
+  border: 1px solid #bad7e6;
+  border-radius: 9px;
+  background: #f8fafc;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.reset-sandi-hasil code {
+  color: #12648c;
+  font-size: 19px;
+  user-select: all;
+}
+
+.reset-form .form-check-input:checked {
+  background-color: #12648c;
+  border-color: #12648c;
+}
+
+.reset-form .form-check-input:focus {
+  border-color: #358ab4;
+  box-shadow: 0 0 0 3px rgba(30, 126, 170, .14);
+}
+
+.btn-reset {
+  min-height: 49px;
+  border: 1px solid #12648c;
+  background: #12648c;
+  color: white;
+  font-weight: 700;
+}
+
+.btn-reset:hover,
+.btn-reset:focus-visible {
+  background: #0b4b70;
+  border-color: #0b4b70;
+  color: white;
+}
+
+.tautan-kembali {
+  color: #12648c;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tautan-kembali:hover {
+  color: #0b4b70;
+  text-decoration: underline;
+}
+
+.form-shell .alert {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.form-check-label {
+  color: #294b60;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 991.98px) {
+  .reset-informasi {
+    background: #fff;
+  }
+}

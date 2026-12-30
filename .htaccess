@@ -1,0 +1,10 @@
+# Aturan Apache pada akar aplikasi: daftar direktori ditutup dan akses HTTP ke riwayat Git serta berkas sensitif dibatasi.
+Options -Indexes
+
+# Akses URL ke direktori .git menghasilkan status 403.
+RedirectMatch 403 "(?i)(^|/)\.git(?:/|$)"
+
+# Pola nama berkas sensitif ditolak oleh aturan otorisasi Apache.
+<FilesMatch "(?i)^(?:\.gitignore|\.env(?:\..*)?|\.htaccess|\.htpasswd|.*\.(?:sql|bak|log|ini))$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,220 @@
+/* Daftar notifikasi: penanda aktivitas belum dibaca, ikon kategori, waktu, dan kontrol penandaan baca. */
+.halaman-notifikasi .isi-halaman {
+  max-width: 820px;
+}
+
+.notif-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.halaman-notifikasi .notif-kepala h1 {
+  margin: 0;
+}
+
+.notif-kepala strong {
+  color: var(--judul);
+  font-weight: 650;
+}
+
+.halaman-notifikasi form {
+  margin: 0;
+}
+
+/* Kontrol penandaan baca memiliki ukuran, fokus, dan ikon yang seragam. */
+.notif-aksi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 6px 11px;
+  border: 1px solid #bdccda;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--aksen);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.notif-aksi:hover,
+.notif-aksi:focus-visible {
+  background: #eaf1f8;
+}
+
+.notif-aksi .ikon-menu {
+  width: 17px;
+  height: 17px;
+}
+
+.notif-grup {
+  margin-top: 28px;
+}
+
+.notif-grup h2 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--garis-halus);
+  color: var(--judul);
+  font-size: 1.05rem;
+  font-weight: 680;
+  letter-spacing: -.02em;
+}
+
+/* Baris notifikasi mengatur identitas pelaku, isi aktivitas, waktu, dan penanda belum dibaca. */
+.notif-daftar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notif-daftar>li {
+  border-bottom: 1px solid var(--garis-halus);
+}
+
+.notif-baris {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 72px;
+  width: 100%;
+  padding: 13px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--judul);
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notif-baris:hover,
+.notif-baris:focus-visible {
+  background: #e6eff8a6;
+}
+
+.notif-baris:focus-visible {
+  outline-offset: -2px;
+}
+
+.notif-ikon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #47617b;
+  background: #e6edf4;
+}
+
+.notif-ikon .ikon-menu {
+  width: 18px;
+  height: 18px;
+}
+
+.notif-baru .notif-ikon.reaksi {
+  color: #94384e;
+  background: #f5e5ea;
+}
+
+.notif-baru .notif-ikon.diskusi,
+.notif-baru .notif-ikon.pesan {
+  color: #265786;
+  background: #e0edf9;
+}
+
+.notif-baru .notif-ikon.pertemanan {
+  color: #286459;
+  background: #dcefe9;
+}
+
+.notif-baru .notif-ikon.pengumuman {
+  color: #80581c;
+  background: #f4ead6;
+}
+
+.notif-isi {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.notif-baru .notif-isi {
+  font-weight: 640;
+}
+
+.notif-waktu {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sekunder);
+  white-space: nowrap;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.notif-baru .notif-waktu::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #32659a;
+}
+
+.notif-kosong {
+  padding: 38px 0;
+  text-align: center;
+}
+
+.notif-kosong>.ikon-menu {
+  width: 28px;
+  height: 28px;
+  color: var(--aksen);
+}
+
+.notif-kosong h2 {
+  margin: 12px 0 5px;
+  font-size: 1.1rem;
+}
+
+.notif-kosong p,
+.notif-catatan {
+  color: var(--sekunder);
+  font-size: .94rem;
+}
+
+.notif-galat {
+  border-inline-start: 3px solid #ad7930;
+  padding: 8px 12px;
+  color: #634314;
+}
+
+@media (max-width: 600px) {
+  .notif-kepala {
+    align-items: flex-start;
+  }
+
+  .notif-grup {
+    margin-top: 22px;
+  }
+
+  .notif-baris {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 3px 11px;
+    padding: 12px 2px;
+  }
+
+  .notif-ikon {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .notif-waktu {
+    grid-column: 2;
+  }
+}

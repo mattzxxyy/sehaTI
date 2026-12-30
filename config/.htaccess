@@ -1,0 +1,9 @@
+# Konfigurasi dan fungsi backend hanya dimuat melalui PHP, bukan diakses langsung melalui HTTP.
+# Aturan otorisasi mencakup konfigurasi Apache modern dan kompatibilitas versi lama.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>

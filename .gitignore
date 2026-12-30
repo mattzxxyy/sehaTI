@@ -1,0 +1,7 @@
+/config/koneksi-lokal.php
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.sql.gz

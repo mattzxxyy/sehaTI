@@ -1,0 +1,2 @@
+# Akses HTTP langsung ke berkas database dan utilitas instalasi ditolak; utilitas terminal tetap terpisah dari akses web.
+Require all denied

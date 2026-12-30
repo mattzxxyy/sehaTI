@@ -1,0 +1,488 @@
+/* Pengaturan profil, preferensi notifikasi, keamanan akun, dan formulir perubahan kata sandi. */
+.halaman-pengaturan .isi-halaman {
+  width: 100%;
+  max-width: 790px;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0
+}
+
+.pt-wrap {
+  --pt-accent: var(--aksen, #244f9b);
+  --pt-text: var(--judul, #20334b);
+  --pt-muted: var(--sekunder, #637489);
+  --pt-line: var(--garis-halus, #dce5ed);
+  color: var(--pt-text);
+  min-width: 0;
+  width: 100%;
+  max-width: 790px
+}
+
+.pt-wrap *,
+.pt-wrap *::before,
+.pt-wrap *::after {
+  box-sizing: border-box
+}
+
+.pt-head {
+  margin-bottom: 0;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--pt-line)
+}
+
+.pt-head h1 {
+  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  font-weight: 720;
+  margin: 0
+}
+
+.pt-head p {
+  color: var(--pt-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+  margin: 6px 0 0
+}
+
+.pt-section {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 26px 0;
+  margin: 0;
+  scroll-margin-top: 76px;
+  min-width: 0
+}
+
+.pt-section+.pt-section {
+  border-top: 1px solid var(--pt-line)
+}
+
+.pt-section:last-child {
+  padding-bottom: 8px
+}
+
+.pt-section h2 {
+  font-size: 1.08rem;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 690
+}
+
+.pt-desc {
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--pt-muted);
+  margin: 5px 0 18px
+}
+
+/* Bagian profil menyusun avatar dan identitas serta isian yang dapat diubah. */
+.pt-profile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0;
+  margin: 0 0 22px
+}
+
+.pt-avatar {
+  width: 47px;
+  height: 47px;
+  flex: none;
+  border-radius: 50%;
+  background: #eaf0fa;
+  color: var(--pt-accent);
+  display: grid;
+  place-items: center
+}
+
+.pt-avatar svg {
+  width: 25px;
+  height: 25px
+}
+
+.pt-profile strong,
+.pt-profile small {
+  display: block;
+  overflow-wrap: anywhere
+}
+
+.pt-profile strong {
+  font-size: .95rem;
+  font-weight: 680
+}
+
+.pt-profile small {
+  font-size: .8rem;
+  color: var(--pt-muted);
+  margin-top: 3px
+}
+
+.pt-form {
+  display: grid;
+  gap: 15px;
+  margin: 0
+}
+
+.pt-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0
+}
+
+.pt-field label {
+  font-weight: 630;
+  font-size: .85rem;
+  line-height: 1.4
+}
+
+.pt-field input:not([type=checkbox]),
+.pt-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--pt-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--pt-text);
+  font: inherit;
+  font-size: .88rem;
+  padding: 10px 12px;
+  min-height: 42px;
+  line-height: 1.5;
+  box-shadow: none
+}
+
+.pt-field textarea {
+  resize: vertical;
+  min-height: 92px
+}
+
+.pt-field input[readonly] {
+  background: #f5f7fa;
+  color: var(--pt-muted)
+}
+
+/* Grid formulir mengatur lebar kolom dan jarak antarisian. */
+.pt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px
+}
+
+.pt-count {
+  text-align: right;
+  font-size: .74rem;
+  color: var(--pt-muted);
+  font-variant-numeric: tabular-nums
+}
+
+.pt-hint {
+  font-size: .79rem;
+  color: var(--pt-muted);
+  margin: 0;
+  line-height: 1.55
+}
+
+.pt-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px
+}
+
+.pt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1px solid var(--pt-accent);
+  border-radius: 8px;
+  background: var(--pt-accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 650;
+  padding: 9px 15px;
+  line-height: 1.4;
+  text-decoration: none
+}
+
+.pt-btn:hover {
+  filter: brightness(.94)
+}
+
+.pt-btn.pt-secondary {
+  color: var(--pt-accent);
+  background: transparent;
+  border-color: var(--pt-line)
+}
+
+.pt-options {
+  display: grid;
+  gap: 0
+}
+
+.pt-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--pt-line);
+  min-height: 54px;
+  margin: 0
+}
+
+.pt-option:first-child {
+  padding-top: 0
+}
+
+.pt-option:last-child {
+  border-bottom: 0;
+  padding-bottom: 3px
+}
+
+.pt-option strong,
+.pt-option small {
+  display: block
+}
+
+/* Teks preferensi menjelaskan pilihan notifikasi di samping kontrol pengaktifannya. */
+.pt-option strong {
+  font-size: .9rem;
+  font-weight: 650
+}
+
+.pt-option small {
+  color: var(--pt-muted);
+  font-size: .8rem;
+  line-height: 1.5;
+  margin-top: 4px
+}
+
+.pt-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block !important;
+  position: relative;
+  width: 40px !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  flex: 0 0 40px;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #cbd5e1;
+  border: 0 !important;
+  border-radius: 999px !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background .15s
+}
+
+.pt-switch::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #0002;
+  transition: transform .15s
+}
+
+.pt-switch:checked {
+  background: var(--pt-accent)
+}
+
+.pt-switch:checked::before {
+  transform: translateX(18px)
+}
+
+.pt-notice {
+  font-size: .85rem;
+  line-height: 1.5;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--pt-line);
+  border-radius: 8px;
+  overflow-wrap: anywhere
+}
+
+.pt-success {
+  background: #eef8f1;
+  color: #246b45;
+  border-color: #cee7d7
+}
+
+.pt-error {
+  background: #fff4f4;
+  color: #923c3c;
+  border-color: #edcccc
+}
+
+.pt-security summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px
+}
+
+.pt-security summary::-webkit-details-marker {
+  display: none
+}
+
+.pt-security summary strong {
+  font-size: .9rem;
+  font-weight: 650;
+  display: block
+}
+
+/* Bagian keamanan membedakan petunjuk, formulir, dan kontrol kata sandi. */
+.pt-security summary small {
+  display: block;
+  color: var(--pt-muted);
+  font-size: .8rem;
+  line-height: 1.5;
+  margin-top: 4px
+}
+
+.pt-security summary .pt-btn {
+  flex: none
+}
+
+.pt-security[open] summary .pt-chevron {
+  transform: rotate(180deg)
+}
+
+.pt-chevron {
+  width: 15px;
+  height: 15px;
+  margin-left: 6px
+}
+
+.pt-security-content {
+  border-top: 1px solid var(--pt-line);
+  padding-top: 18px;
+  margin-top: 16px
+}
+
+.pt-security-content h3 {
+  font-size: .93rem;
+  margin: 0 0 6px;
+  font-weight: 670
+}
+
+.pt-security-content .pt-form {
+  margin-top: 14px
+}
+
+.pt-password {
+  position: relative
+}
+
+.pt-password input {
+  padding-right: 46px !important
+}
+
+.pt-eye {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--pt-muted);
+  border-radius: 7px;
+  cursor: pointer
+}
+
+.pt-eye[hidden],
+.pt-eye-slash[hidden] {
+  display: none !important
+}
+
+.pt-eye svg {
+  width: 19px;
+  height: 19px
+}
+
+.pt-eye:hover {
+  background: #f2f5f9
+}
+
+.pt-wrap :is(button, input, textarea, summary, a):focus-visible {
+  outline: 2px solid var(--pt-accent);
+  outline-offset: 3px
+}
+
+.pt-wrap input[readonly]:focus-visible {
+  outline-offset: 1px
+}
+
+@media(max-width:600px) {
+  .pt-head {
+    padding-bottom: 18px
+  }
+
+  .pt-section {
+    padding: 20px 0
+  }
+
+  .pt-section:last-child {
+    padding-bottom: 4px
+  }
+
+  /* Grid formulir mengatur lebar kolom dan jarak antarisian. */
+  .pt-grid {
+    gap: 9px
+  }
+
+  .pt-btn {
+    min-height: 44px;
+    padding: 9px 12px
+  }
+
+  .pt-option {
+    gap: 12px
+  }
+
+  .pt-security summary {
+    flex-wrap: wrap
+  }
+
+  .pt-security summary .pt-btn {
+    margin-left: auto
+  }
+
+  .pt-field input:not([type=checkbox]),
+  .pt-field textarea {
+    font-size: 16px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .pt-switch,
+  .pt-switch::before {
+    transition: none
+  }
+}

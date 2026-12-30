@@ -1,0 +1,965 @@
+/* Ruang Belajar: tab ruang, kartu ruang, jadwal, anggota, diskusi, reaksi, komentar, serta navigasi riwayat. */
+/* Gaya lokal Ruang Belajar; warna, sidebar, dan font mengikuti sehaTI. */
+.halaman-ruang-belajar .isi-halaman {
+  width: 100%;
+  max-width: 790px;
+  min-width: 0;
+}
+.rb-wrap {
+  --rb-accent: var(--aksen, #244e7c);
+  --rb-text: var(--judul, #20334b);
+  --rb-muted: var(--sekunder, #637489);
+  --rb-line: var(--garis-halus, #dce5ed);
+  color: var(--rb-text);
+  min-width: 0;
+}
+.rb-wrap *,
+.rb-wrap *::before,
+.rb-wrap *::after {
+  box-sizing: border-box;
+}
+.rb-wrap svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  vertical-align: middle;
+}
+.rb-wrap :is(input, textarea, select, button) {
+  font: inherit;
+  line-height: 1.4;
+}
+.rb-wrap form {
+  margin: 0;
+}
+.rb-wrap button {
+  cursor: pointer;
+}
+.rb-wrap a {
+  text-decoration: none;
+}
+.rb-wrap :is(button, input, textarea, select, a, summary):focus-visible {
+  outline: 2px solid var(--rb-accent);
+  outline-offset: 3px;
+}
+.rb-wrap [hidden] {
+  display: none !important;
+}
+/* Kepala halaman menyusun judul, keterangan, dan tindakan utama. */
+.rb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 9px;
+  border: 0;
+}
+.rb-head h1 {
+  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+  font-weight: 720;
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+}
+.rb-head p {
+  color: var(--rb-muted);
+  font-size: 0.9rem;
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+.rb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rb-accent);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.rb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.86rem !important;
+  font-weight: 650 !important;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+.rb-primary {
+  color: white !important;
+  background: var(--rb-accent);
+}
+.rb-primary:hover {
+  filter: brightness(0.9);
+}
+.rb-outline {
+  color: var(--rb-accent);
+  border-color: #b9c9d8;
+  background: white;
+}
+.rb-outline:hover {
+  background: #edf3f8;
+}
+.rb-danger {
+  color: #96364a !important;
+}
+.rb-danger:hover {
+  background: #fbeced !important;
+}
+.rb-link {
+  border: 0;
+  background: none;
+  padding: 5px 0;
+  color: var(--rb-accent);
+  font-size: 0.84rem !important;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.rb-link:hover {
+  text-decoration: underline;
+}
+.rb-clock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: var(--rb-muted);
+  margin: 0 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+.rb-clock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39816a;
+}
+.rb-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--rb-line);
+  margin: 4px 0 18px;
+}
+.rb-tabs a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 11px 1px;
+  min-height: 44px;
+  color: var(--rb-muted);
+  font-size: 0.94rem;
+  font-weight: 650;
+  border-bottom: 3px solid transparent;
+}
+.rb-tabs a[aria-current] {
+  border-bottom-color: var(--rb-accent);
+  color: var(--rb-accent);
+}
+.rb-tab-count {
+  background: #e4edf5;
+  padding: 1px 6px;
+  border-radius: 12px;
+  font-size: 0.73rem;
+}
+.rb-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px !important;
+}
+.rb-search {
+  position: relative;
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+}
+.rb-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rb-muted);
+  pointer-events: none;
+}
+.rb-search input {
+  padding-left: 38px !important;
+  width: 100%;
+}
+.rb-wrap
+  :is(input:not([type="checkbox"]):not([type="hidden"]), textarea, select) {
+  border: 1px solid #cbd6e1;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 11px;
+  background: white;
+  color: var(--rb-text);
+  font-size: 0.88rem;
+  min-width: 0;
+}
+.rb-wrap input::placeholder,
+.rb-wrap textarea::placeholder {
+  color: #748296;
+}
+.rb-wrap textarea {
+  resize: vertical;
+}
+.rb-filter select {
+  max-width: 185px;
+}
+.rb-saved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  color: var(--rb-muted);
+  white-space: nowrap;
+}
+.rb-saved input {
+  accent-color: var(--rb-accent);
+  width: 16px;
+  height: 16px;
+}
+.rb-list-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 8px;
+}
+.rb-list-title h2 {
+  margin: 0;
+  font-size: 1.04rem;
+  letter-spacing: -0.015em;
+}
+.rb-list-title > span {
+  font-size: 0.78rem;
+  color: var(--rb-muted);
+}
+.rb-room-list {
+  display: grid;
+  gap: 0;
+}
+.rb-room {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 13px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rb-line);
+}
+.rb-room-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #e1ebf5;
+  color: #28527b;
+  border-radius: 12px;
+  flex: none;
+}
+.rb-room-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.rb-room-main {
+  min-width: 0;
+}
+/* Identitas ruang, kategori, dan jadwal dibagi menjadi kelompok informasi. */
+.rb-room-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rb-room-title a {
+  font-weight: 700;
+  color: var(--rb-text);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.rb-room-title a:hover {
+  color: var(--rb-accent);
+  text-decoration: underline;
+}
+.rb-room p,
+.rb-description {
+  margin: 6px 0 10px;
+  color: var(--rb-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.rb-category {
+  display: inline-block;
+  color: #315577;
+  background: #e8eff6;
+  border-radius: 16px;
+  padding: 4px 9px;
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.rb-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  color: var(--rb-muted);
+  line-height: 1.5;
+}
+.rb-meta > span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.rb-meta svg {
+  width: 15px;
+  height: 15px;
+}
+.rb-schedule {
+  margin-top: 8px;
+  align-items: flex-start;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.rb-room-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  justify-content: center;
+  min-width: 0;
+}
+.rb-room-actions .rb-btn {
+  min-width: 96px;
+}
+.rb-card {
+  border: 1px solid var(--rb-line);
+  border-radius: 12px;
+  padding: 17px;
+  background: #fff;
+  margin: 0 0 17px;
+  min-width: 0;
+}
+.rb-room-info-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rb-room-info-top > .rb-room-actions {
+  margin-left: auto;
+}
+.rb-room-info-top p {
+  margin: 5px 0 0;
+}
+.rb-muted {
+  color: var(--rb-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.rb-description {
+  color: var(--rb-text);
+  margin: 14px 0;
+}
+.rb-form-card h2 {
+  font-size: 1.13rem;
+  margin: 0 0 8px;
+}
+.rb-form-card > p {
+  margin: 0 0 18px;
+}
+.rb-form {
+  display: grid;
+  gap: 15px;
+}
+.rb-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.rb-form label :is(input, textarea, select) {
+  width: 100%;
+  font-weight: 400;
+}
+.rb-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rb-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* Formulir ruang dan diskusi mengatur bidang isian serta tombol aksi. */
+.rb-form-card {
+  padding: 20px;
+}
+.rb-empty {
+  text-align: center;
+  padding: 30px 15px;
+  border: 1px dashed var(--rb-line);
+  border-radius: 10px;
+  color: var(--rb-muted);
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.rb-empty > svg {
+  display: block;
+  margin: 0 auto 12px;
+  width: 28px;
+  height: 28px;
+}
+.rb-empty strong {
+  display: block;
+  color: var(--rb-text);
+}
+.rb-empty p {
+  margin: 7px 0 14px;
+  font-size: 0.85rem;
+}
+.rb-notice {
+  border-left: 3px solid #39816a;
+  background: #f2f8f5;
+  padding: 10px 13px;
+  margin: 0 0 15px;
+  color: #29634c;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.rb-error {
+  border-color: #a84b4b;
+  background: #fff3f3;
+  color: #923c3c;
+}
+.rb-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  background: #dceaf6;
+  color: #265075;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.rb-avatar-small {
+  width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+}
+.rb-member {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rb-line);
+}
+.rb-member > div {
+  min-width: 0;
+  flex: 1;
+}
+.rb-member strong,
+.rb-member small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.rb-member small {
+  font-size: 0.8rem;
+  color: var(--rb-muted);
+  margin-top: 4px;
+}
+.rb-composer {
+  padding: 13px;
+}
+.rb-composer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.rb-composer summary::-webkit-details-marker,
+.rb-menu summary::-webkit-details-marker {
+  display: none;
+}
+.rb-compose-placeholder {
+  flex: 1;
+  min-width: 0;
+  color: var(--rb-muted);
+  font-size: 0.88rem;
+}
+.rb-composer[open] .rb-form {
+  border-top: 1px solid var(--rb-line);
+  margin-top: 13px;
+  padding-top: 15px;
+}
+.rb-post {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--rb-line);
+  scroll-margin-top: 20px;
+  min-width: 0;
+}
+.rb-post-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  position: relative;
+}
+.rb-author {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+.rb-author strong,
+.rb-author small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.rb-author strong {
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+.rb-author small {
+  color: var(--rb-muted);
+  font-size: 0.75rem;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+/* Judul dan isi diskusi menjaga hierarki informasi pada linimasa. */
+.rb-post h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin: 13px 0 5px;
+  overflow-wrap: anywhere;
+}
+.rb-post-body {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--rb-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rb-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 22px;
+  align-items: center;
+  border-top: 1px solid var(--rb-line);
+  padding-top: 6px;
+}
+.rb-action {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 38px;
+  border: 0;
+  background: none;
+  color: var(--rb-muted);
+  font-size: 0.83rem !important;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+.rb-action:hover,
+.rb-active {
+  color: var(--rb-accent);
+}
+.rb-liked {
+  color: #b74460;
+}
+.rb-active svg,
+.rb-liked svg {
+  fill: currentColor;
+}
+.rb-menu {
+  position: relative;
+  flex: none;
+}
+.rb-menu summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.rb-menu summary:hover {
+  background: #edf3f8;
+}
+.rb-menu-content {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: 35px;
+  background: #fff;
+  border: 1px solid var(--rb-line);
+  border-radius: 9px;
+  padding: 4px;
+  min-width: 140px;
+  box-shadow: 0 5px 18px #20334b20;
+}
+.rb-menu-content :is(a, button) {
+  display: block;
+  padding: 9px 12px;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  background: white;
+  color: var(--rb-text);
+  font-size: 0.86rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.rb-menu-content :is(a, button):hover {
+  background: #edf3f8;
+}
+/* Panel komentar mengatur identitas penulis, isi, dan formulir balasan. */
+.rb-comments {
+  margin-top: 8px;
+  scroll-margin-top: 20px;
+}
+.rb-comments summary {
+  color: var(--rb-accent);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.rb-comment-list {
+  margin-top: 6px;
+}
+.rb-comment {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid var(--rb-line);
+  font-size: 0.84rem;
+}
+.rb-comment > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rb-comment small {
+  color: var(--rb-muted);
+  font-size: 0.71rem;
+  display: block;
+  margin-top: 2px;
+}
+.rb-comment p {
+  white-space: pre-wrap;
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+.rb-comment-form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 10px !important;
+}
+.rb-comment-form textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+.rb-comment-form button {
+  flex: none;
+}
+@media (max-width: 600px) {
+  .rb-wrap .rb-head {
+    align-items: flex-start;
+  }
+  .rb-room {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 8px 11px;
+  }
+  .rb-room-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .rb-room-actions {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .rb-room-info-top > .rb-room-actions {
+    flex-direction: column;
+    margin-left: auto;
+  }
+  .rb-filter select {
+    flex: 1;
+    max-width: none;
+  }
+  .rb-search {
+    flex-basis: 100%;
+  }
+  .rb-date-grid {
+    grid-template-columns: 1fr;
+  }
+  .rb-post-actions {
+    gap: 3px 15px;
+  }
+  .rb-card {
+    padding: 13px;
+  }
+  .rb-post-head {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rb-post-head .rb-author {
+    flex-basis: calc(100% - 55px);
+  }
+  .rb-post-head .rb-category {
+    margin-left: 50px;
+  }
+  .rb-post-head .rb-menu {
+    margin-left: auto;
+  }
+  .rb-head .rb-btn {
+    padding: 8px 10px;
+  }
+  .rb-wrap .rb-btn {
+    min-height: 42px;
+  }
+}
+@media (max-width: 370px) {
+  /* Kepala halaman menyusun judul, keterangan, dan tindakan utama. */
+  .rb-head {
+    flex-wrap: wrap;
+  }
+  .rb-room-info-top {
+    flex-wrap: wrap;
+  }
+  .rb-room-info-top > .rb-room-actions {
+    margin: 0 0 0 auto;
+  }
+  .rb-composer summary {
+    flex-wrap: wrap;
+  }
+  .rb-compose-placeholder {
+    font-size: 0.8rem;
+  }
+  /* Identitas ruang, kategori, dan jadwal dibagi menjadi kelompok informasi. */
+  .rb-room-title {
+    gap: 5px;
+  }
+  .rb-form-actions .rb-btn {
+    flex: 1;
+  }
+}
+
+/* Penulis tetap terlihat, kartu diskusi dan interaksi mengikuti linimasa Beranda. */
+.rb-composer {
+  padding: 18px;
+  margin-bottom: 22px;
+}
+.rb-composer-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+.rb-composer-head h2 {
+  font-size: 1rem;
+  margin: 0 0 3px;
+}
+.rb-composer-head small {
+  font-size: 0.8rem;
+  color: var(--rb-muted);
+}
+.rb-composer .rb-form {
+  gap: 10px;
+}
+.rb-composer .rb-form textarea {
+  min-height: 86px;
+}
+.rb-post {
+  border: 1px solid var(--rb-line);
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 0 12px;
+}
+.rb-post-actions {
+  display: block;
+  position: relative;
+  border-top: 1px solid var(--rb-line);
+  padding-top: 0;
+}
+.rb-post-actions > form {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 50%;
+  padding-right: 4px;
+}
+.rb-post-actions > form button {
+  width: 100%;
+  justify-content: center;
+}
+/* Panel komentar mengatur identitas penulis, isi, dan formulir balasan. */
+.rb-comments {
+  margin: 0;
+  padding-top: 4px;
+}
+.rb-comments > summary.rb-action {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin-left: 50%;
+  width: 50%;
+  min-height: 40px;
+  padding: 5px 2px;
+  border-radius: 7px;
+  color: var(--rb-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+.rb-comments > summary::-webkit-details-marker {
+  display: none;
+}
+.rb-comments > summary:hover,
+.rb-post-actions > form button:hover {
+  background: #edf3f8;
+}
+.rb-post-actions > form button {
+  min-height: 40px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.rb-action-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.rb-comment-panel {
+  border-top: 1px solid var(--rb-line);
+  margin-top: 5px;
+  padding-top: 8px;
+}
+.rb-comment-list {
+  margin-top: 0;
+}
+.rb-comment-list > .rb-comment:first-child {
+  border-top: 0;
+}
+.rb-comment-empty {
+  color: var(--rb-muted);
+  font-size: 0.82rem;
+  margin: 6px 0 10px;
+}
+.rb-comment-form {
+  align-items: center;
+}
+.rb-comment-form textarea {
+  min-height: 40px;
+  border-radius: 14px;
+}
+.rb-comment-form button {
+  min-height: 40px;
+}
+.rb-post-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (max-width: 600px) {
+  .rb-composer,
+  .rb-post {
+    padding: 13px;
+  }
+  .rb-post-head {
+    flex-wrap: nowrap;
+  }
+  .rb-post-head .rb-author {
+    flex: 1 1 auto;
+  }
+  .rb-post-head .rb-category {
+    margin-left: 0;
+    white-space: normal;
+    max-width: 94px;
+    text-align: center;
+  }
+  .rb-post-head .rb-menu {
+    margin-left: 0;
+  }
+  .rb-post-actions > form button,
+  .rb-comments > summary.rb-action {
+    min-height: 44px;
+  }
+  .rb-comment-form textarea {
+    min-width: 0;
+  }
+}
+
+/* Form diskusi ringkas: kategori dan judul sejajar di desktop. */
+.rb-composer .rb-form {
+  grid-template-columns: minmax(145px, 0.8fr) minmax(0, 1.6fr);
+  gap: 12px;
+}
+.rb-composer .rb-form > label:nth-of-type(3),
+.rb-composer .rb-form-actions {
+  grid-column: 1/-1;
+}
+.rb-composer .rb-form textarea {
+  min-height: 76px;
+}
+.rb-composer .rb-form-actions {
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .rb-composer .rb-form {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .rb-composer .rb-form > label,
+  .rb-composer .rb-form-actions {
+    grid-column: 1/-1;
+  }
+}
+
+/* Navigasi riwayat diskusi */
+.rb-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 16px;
+}
+
+.rb-pagination .rb-btn {
+  min-height: 44px;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  .rb-pagination {
+    flex-direction: column;
+  }
+
+  .rb-pagination .rb-btn {
+    width: 100%;
+  }
+}
